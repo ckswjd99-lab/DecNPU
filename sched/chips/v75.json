@@ -1,0 +1,33 @@
+{
+ "chip": "v75",
+ "phone": "OnePlus 12 (SM8650)",
+ "hvx_contexts": 4,
+ "hmx_units": 1,
+ "hw_threads": 5,
+ "agent": "scalar (threads.agentx: no HVX)",
+ "vtcm_bytes": 8388608,
+ "dram_gbps": 64.0,
+ "descriptor_latency_ns": 305,
+ "pwr_mask": "0x0a",
+ "calibration": "sched/calib/v75",
+ "format": "chip-config/1",
+ "doc": "the scheduler input that describes the chip; the bound rate (sched/tools/bound.py) and the transforms that need an HVX agent read it",
+ "hazards": {
+  "stale_udma_after_hvx_store": {
+   "present": true,
+   "doc": "v75 (OnePlus 12): a UDMA read of DDR bytes that HVX stored earlier in the same decode step can return the old bytes, even after the producer's L2 clean (21: unmodified Qwen3.5-4B 4/40 deviating runs vs 0/51 with l2all; 7.4: Llama-3.2-3B v2_ll3B_1024_v75 garbage text in prompts q07 / q08 without failure code, equal to stock with step.l2all). A plan is correct on this chip only if every registered same-step fresh-data UDMA read (udma_registry.py category fresh: dma_queue_push_fresh) is converted to an HVX copy through L2.",
+   "covered_by": [
+    "closure by construction (chip_hazards.closure): stream.sched + a bound SD arena table that places every step-internal value in VTCM, every DDR edge of a safe category, static rows as ring items"
+   ],
+   "not_covering": {
+    "step.ord l2act / l2act+pub / sdgam / true": "activation (and gamma) rows only; the unary / binary / rope inputs, FA q, SET_ROWS source rows and conv x slice stay UDMA",
+    "step.ord drain": "HVX drain before the release only: 1 deviation in 42 runs",
+    "vtcm.arena without stream.static": "static rows by op-prologue side DMA (the gamma-descriptor class, arena alone 4B 5/77)"
+   },
+   "retired": {
+    "step.l2all / step.ord \"l2all\" / l2act / sdgam / drain": "class X, superseded by construction: they do not make a plan legal; the runtime still accepts them for cause runs"
+   },
+   "runtime_check": "md-arena.c md_arena_fresh_ddr: reason 55 when a fresh-data read site or a GEMV activation row has a DDR source outside the weight / host-io spans in an SD arena decode batch without l2all"
+  }
+ }
+}

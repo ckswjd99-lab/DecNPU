@@ -1,0 +1,37 @@
+{
+ "device": "OnePlus 12 (SM8650, Hexagon v75)",
+ "arch": "v75",
+ "hvx_contexts": 4,
+ "hw_threads": 6,
+ "vtcm_bytes": 8388608,
+ "ieee_sf": false,
+ "hmx": true,
+ "clock_mhz": 1939,
+ "dma_chains_max": 1,
+ "bound_GBps": 64.0,
+ "gates": [
+  "gemv.base",
+  "gemv.md4",
+  "thr.agent_hvx",
+  "thr.agentx",
+  "fixed.unfused",
+  "fixed.fu2",
+  "fa.g2",
+  "fa.bo.x",
+  "fa.bo2.x"
+ ],
+ "excluded_options": [
+  "placement=lm-last (HEADLAST)",
+  "spec",
+  "xcont",
+  "tail_defer",
+  "tail_fast"
+ ],
+ "excluded_reason": "V75_SAFE: crashes with HEADLAST + MDSPEC + XCONT",
+ "gate_pending": [
+  "gemv.md4p",
+  "fixed.att4"
+ ],
+ "failed_prefix": [],
+ "failed_reason": "v75 devcheck failed for the red_t FA family; L gated red_t and red_g.cv_q off in the registry (devices []): the remaining FA variants (QK red_g.cv_s + PV) are bit-identical in teacher-forced runs. The registry is the gate now."
+}

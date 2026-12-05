@@ -1,0 +1,434 @@
+{
+ "_doc": "Q35BIG: per-model calibration of the Qwen3.5 memsched path (ms/q35.py) for Qwen3.5-2B / 4B -> out/q35big_calib_<model>.json.\nEvery value is MEASURED on the device (memdec q35big logs) unless marked FITTED / ASSUMED. Keys replace the 0.8B calibration\n(out/q35_calib.json) for that model; host / tail / first-step constants stay the 0.8B ones (ASSUMED model independent: they are host\nand step-boundary costs, not per-op work).\n base = anatomy of c1 (hand-best memory / ring settings, MDGDN=503, GDNREC, ACTBIG | DIRTYHI | QFUSE, MDIDLE 0, FA 6 threads)\n gdn_norec = GDN op of c0 (= c1 without GDNREC: the op reads its own state); gdn_norec_factor 1.0 (measured directly)\n hmxpoll = FA of c2 (hand best: + HMXPOLL / L2PF / DRCOMPACT / AGWB group 4 / ACTHUGE, MDSPEC=0, FA 6 threads)\n hpd = every class of c2 (row-op bodies with L2PF, prologues with DRCOMPACT)\n agwb = GDN / gated norm of c2; acthuge = ffn_down GEMV and the (folded) SWIGLU of c2\n fa_nkv = FA of the n_kv 1024 (hand best, MDSPEC=0)\n layer_rate = GEMV-window rate of the layers in 2 MiB-backed memory (q35btl.py --glayers on c2); op_share = op-chain share of\n the conv-step windows; feas = measured ring / decode-reserve limits (functional sessions)\nusage: q35big_calib.py MODEL (2b | 4b)",
+ "model": "Qwen3.5-4B-Q4_0-pure",
+ "sources": {
+  "c0": {
+   "log": "f10_4c0.err",
+   "p3_batch_us": 37082.5
+  },
+  "c1": {
+   "log": "f10_4c1.err",
+   "p3_batch_us": 36973.0
+  },
+  "c2": {
+   "log": "f10_4c2.err",
+   "p3_batch_us": 35309.0
+  },
+  "l1024": {
+   "log": "f10_4L2.err",
+   "p3_batch_us": 36388.0
+  },
+  "rates": {
+   "log": "f10_4c2.err",
+   "maps": [
+    "43/127 slow",
+    "127/127 slow",
+    "27/27 slow"
+   ],
+   "note": "op_share gdn = the 0.8B value (ASSUMED)"
+  }
+ },
+ "base": {
+  "rms_norm": {
+   "T": 0.225,
+   "pro": 0,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 64
+  },
+  "gqkv": {
+   "T": 239.333,
+   "pro": 3.588,
+   "tail": 0.567,
+   "first": 8.826,
+   "n": 24
+  },
+  "conv": {
+   "T": 47.709,
+   "pro": 2.622,
+   "tail": 0.387,
+   "first": 0.0,
+   "n": 24
+  },
+  "gdnprep": {
+   "T": 14.578,
+   "pro": 2.39,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 24
+  },
+  "gdn": {
+   "T": 98.425,
+   "pro": 2.388,
+   "tail": 0.475,
+   "first": 4.249,
+   "n": 24
+  },
+  "gnorm": {
+   "T": 7.323,
+   "pro": 1.735,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 24
+  },
+  "sout+add": {
+   "T": 53.401,
+   "pro": 2.082,
+   "tail": 0.657,
+   "first": 4.998,
+   "n": 24
+  },
+  "gate_up": {
+   "T": 314.549,
+   "pro": 2.302,
+   "tail": 0.429,
+   "first": 6.474,
+   "n": 32
+  },
+  "swiglu": {
+   "T": 16.796,
+   "pro": 3.435,
+   "tail": 0.25,
+   "first": 6.629,
+   "n": 32
+  },
+  "down+add": {
+   "T": 220.453,
+   "pro": 2.35,
+   "tail": 0.689,
+   "first": 7.368,
+   "n": 32
+  },
+  "qkv": {
+   "T": 198.383,
+   "pro": 3.026,
+   "tail": 0.506,
+   "first": 7.015,
+   "n": 8
+  },
+  "rownorm": {
+   "T": 8.115,
+   "pro": 2.076,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "rope": {
+   "T": 20.41,
+   "pro": 1.286,
+   "tail": 0.433,
+   "first": 7.447,
+   "n": 16
+  },
+  "qk_norm": {
+   "T": 0.118,
+   "pro": 0,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "set_rows": {
+   "T": 5.841,
+   "pro": 0.759,
+   "tail": 0.629,
+   "first": 6.171,
+   "n": 16
+  },
+  "fa": {
+   "T": 77.829,
+   "pro": 1.724,
+   "tail": 0.326,
+   "first": 0.0,
+   "n": 8
+  },
+  "gatemul": {
+   "T": 6.167,
+   "pro": 1.42,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "wo+add": {
+   "T": 53.494,
+   "pro": 1.908,
+   "tail": 0.611,
+   "first": 5.214,
+   "n": 7
+  },
+  "wo": {
+   "T": 49.99,
+   "pro": 1.766,
+   "tail": 0.396,
+   "first": 5.155,
+   "n": 1
+  },
+  "get_rows": {
+   "T": 7.174,
+   "pro": 1.002,
+   "tail": 0.144,
+   "first": 0.0,
+   "n": 2
+  },
+  "add": {
+   "T": 19.848,
+   "pro": 1.235,
+   "tail": 0.398,
+   "first": 12.36,
+   "n": 1
+  },
+  "out_norm": {
+   "T": 28.213,
+   "pro": 1.084,
+   "tail": 0.447,
+   "first": 18.348,
+   "n": 1
+  },
+  "lm_head": {
+   "T": 5008.367,
+   "pro": 2.189,
+   "tail": 0.834,
+   "first": 5.202,
+   "n": 1
+  }
+ },
+ "gdn_norec": {
+  "T": 93.845,
+  "pro": 2.346,
+  "tail": 0.363,
+  "first": 0.0,
+  "n": 24
+ },
+ "gdn_norec_factor": 1.0,
+ "hmxpoll": {
+  "fa": {
+   "T": 66.939,
+   "pro": 1.37,
+   "tail": 0.359,
+   "first": 0.0,
+   "n": 8
+  }
+ },
+ "hpd": {
+  "rms_norm": {
+   "T": 0.257,
+   "pro": 0,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 64
+  },
+  "gqkv": {
+   "T": 243.556,
+   "pro": 2.554,
+   "tail": 0.707,
+   "first": 8.085,
+   "n": 24
+  },
+  "conv": {
+   "T": 43.029,
+   "pro": 2.406,
+   "tail": 0.419,
+   "first": 0.0,
+   "n": 24
+  },
+  "gdnprep": {
+   "T": 10.646,
+   "pro": 1.534,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 24
+  },
+  "gdn": {
+   "T": 66.933,
+   "pro": 2.009,
+   "tail": 0.572,
+   "first": 3.959,
+   "n": 24
+  },
+  "gnorm": {
+   "T": 7.124,
+   "pro": 1.845,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 24
+  },
+  "sout+add": {
+   "T": 54.64,
+   "pro": 1.815,
+   "tail": 0.747,
+   "first": 5.231,
+   "n": 24
+  },
+  "gate_up": {
+   "T": 336.996,
+   "pro": 1.976,
+   "tail": 0.596,
+   "first": 5.871,
+   "n": 32
+  },
+  "swiglu": {
+   "T": 16.796,
+   "pro": 2.676,
+   "tail": 0.25,
+   "first": 6.629,
+   "n": 32
+  },
+  "down+add": {
+   "T": 220.453,
+   "pro": 1.83,
+   "tail": 0.689,
+   "first": 7.368,
+   "n": 32
+  },
+  "qkv": {
+   "T": 202.505,
+   "pro": 2.058,
+   "tail": 0.537,
+   "first": 5.933,
+   "n": 8
+  },
+  "rownorm": {
+   "T": 6.559,
+   "pro": 1.734,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "rope": {
+   "T": 17.948,
+   "pro": 0.91,
+   "tail": 0.466,
+   "first": 8.098,
+   "n": 16
+  },
+  "qk_norm": {
+   "T": 0.161,
+   "pro": 0,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "set_rows": {
+   "T": 5.809,
+   "pro": 0.821,
+   "tail": 0.523,
+   "first": 5.951,
+   "n": 16
+  },
+  "fa": {
+   "T": 66.939,
+   "pro": 1.37,
+   "tail": 0.359,
+   "first": 0.0,
+   "n": 8
+  },
+  "gatemul": {
+   "T": 4.985,
+   "pro": 0.987,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 8
+  },
+  "wo+add": {
+   "T": 53.702,
+   "pro": 1.474,
+   "tail": 0.989,
+   "first": 4.709,
+   "n": 7
+  },
+  "wo": {
+   "T": 50.305,
+   "pro": 1.424,
+   "tail": 1.079,
+   "first": 4.866,
+   "n": 1
+  },
+  "get_rows": {
+   "T": 6.742,
+   "pro": 0.615,
+   "tail": 0.118,
+   "first": 0.0,
+   "n": 2
+  },
+  "add": {
+   "T": 20.763,
+   "pro": 0.773,
+   "tail": 0.761,
+   "first": 12.288,
+   "n": 1
+  },
+  "out_norm": {
+   "T": 29.398,
+   "pro": 0.582,
+   "tail": 0.228,
+   "first": 19.514,
+   "n": 1
+  },
+  "lm_head": {
+   "T": 5136.266,
+   "pro": 1.725,
+   "tail": 0.869,
+   "first": 4.419,
+   "n": 1
+  }
+ },
+ "agwb": {
+  "gdn": {
+   "T": 66.933,
+   "pro": 2.009,
+   "tail": 0.572,
+   "first": 3.959,
+   "n": 24
+  },
+  "gnorm": {
+   "T": 7.124,
+   "pro": 1.845,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 24
+  }
+ },
+ "acthuge": {
+  "down+add": {
+   "T": 190.14,
+   "pro": 4.954,
+   "tail": 0.705,
+   "first": 13.897,
+   "n": 32
+  },
+  "swiglu": {
+   "T": 0.215,
+   "pro": 0,
+   "tail": 0.0,
+   "first": 0.0,
+   "n": 32
+  }
+ },
+ "fa_nkv": {
+  "1024": {
+   "T": 148.782,
+   "pro": 1.286,
+   "tail": 0.373,
+   "first": 0.0,
+   "n": 8
+  }
+ },
+ "layer_rate": 73.6,
+ "op_share": {
+  "gdn": 0.35446685878962536,
+  "conv": 0.10527881040892194
+ },
+ "feas": {
+  "ring_max": {
+   "256": 5242880,
+   "1024": 5242880
+  },
+  "dec_max": {
+   "256": 7340032,
+   "1024": 6815744
+  }
+ },
+ "z_sep": {
+  "spec": true,
+  "nospec": false
+ }
+}

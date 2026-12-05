@@ -1,0 +1,6 @@
+{
+ "D_SPEC_KEEPL2": 57.0,
+ "D_SPEC_KEEPL2_src": "median TPOT - dec - head of the 12 F e1 KEEPL2 runs (0.6B/1.7B, n_kv 256/1024), tools/q4b_val.py",
+ "SPEC_OFF": [],
+ "SPEC_OFF_src": "empty since: the 4B misses were a layout bug (tied lm_head split by MDSPLIT=1, DSP embedding row read as tiled); fixed runtime commits every step (s1 a_SP2: commits 125, miss 0). Before: q4b session s3 MDSPEC=2 state 2 reason 103 commits 0"
+}

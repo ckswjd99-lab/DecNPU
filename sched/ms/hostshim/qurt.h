@@ -1,0 +1,8 @@
+#define QURT_PMUCNT0 0
+#define QURT_PMUCNT1 1
+#define QURT_PMUCNT2 2
+#define QURT_PMUCNT3 3
+#define QURT_PMUCNT4 4
+#define QURT_PMUCNT5 5
+#define QURT_PMUCNT6 6
+#define QURT_PMUCNT7 7

@@ -1,0 +1,1008 @@
+manifest 1 seq 6 n_bufs 7 n_tensors 611 n_ops 389 md_flags 0x49220059 md_flags2 0x40000008 md_f2 0xf0000c4 md_tail 0x0 md_idle 0xa4150080 md_pf_vtcm 6815744
+B 0 size 1072078848 flags 0x0
+B 1 size 1069379584 flags 0x0
+B 2 size 265306112 flags 0x0
+B 3 size 227598336 flags 0x0
+B 4 size 52695040 flags 0x0
+B 5 size 52695040 flags 0x0
+B 6 size 33558528 flags 0x0
+T 0 bi 2 off 5244928 size 10240 type 0 flags 0x0 ne 2560 1 1 1 nb 4 10240 10240 10240 name HTP0#model.input_embed#0
+T 1 bi 2 off 0 size 10240 type 0 flags 0x0 ne 2560 1 1 1 nb 4 10240 10240 10240 name norm-0
+T 2 bi 0 off 357591040 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.0.attn_norm.weight
+T 3 bi 0 off 357611520 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.0.attn_qkv.weight
+T 4 bi 2 off 11021440 size 32768 type 0 flags 0x0 ne 8192 1 1 1 nb 4 32768 32768 32768 name node_15
+T 5 bi 0 off 375483648 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.0.ssm_alpha.weight
+T 6 bi 2 off 4718592 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name node_39
+T 7 bi 0 off 375437568 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.0.ssm_beta.weight
+T 8 bi 2 off 4751360 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name node_45
+T 9 bi 0 off 369408000 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.0.attn_gate.weight
+T 10 bi 2 off 15215744 size 16384 type 0 flags 0x0 ne 4096 1 1 1 nb 4 16384 16384 16384 name z-0
+T 11 bi 4 off 0 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l0 (reshaped)
+T 12 bi 2 off 7866368 size 4 type 26 flags 0x0 ne 1 1 1 1 nb 4 4 4 4 name HTP0#rs_s_copy#0
+T 13 bi 2 off 11021440 size 32768 type 0 flags 0x0 ne 1 8192 1 1 nb 32768 4 32768 32768 name qkv_mixed_transposed-0
+T 14 bi 0 off 375306240 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.0.ssm_conv1d.weight
+T 15 bi 5 off 0 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 16 bi 2 off 11021440 size 8192 type 0 flags 0x0 ne 128 16 1 1 nb 4 512 32768 32768 name q_conv-0
+T 17 bi 2 off 11029632 size 8192 type 0 flags 0x0 ne 128 16 1 1 nb 4 512 32768 32768 name k_conv-0
+T 18 bi 0 off 375437312 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.0.ssm_dt.bias
+T 19 bi 0 off 375437440 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.0.ssm_a
+T 20 bi 2 off 4751360 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name beta-0
+T 21 bi 2 off 19410048 size 8192 type 0 flags 0x0 ne 128 16 1 1 nb 4 512 8192 8192 name q_conv_predelta-0
+T 22 bi 2 off 21507200 size 8192 type 0 flags 0x0 ne 128 16 1 1 nb 4 512 8192 8192 name k_conv_predelta-0
+T 23 bi 2 off 4784128 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name gate-0
+T 24 bi 2 off 4718592 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name beta_sigmoid-0
+T 25 bi 2 off 11037824 size 16384 type 0 flags 0x0 ne 128 32 1 1 nb 4 512 32768 32768 name v_conv_predelta-0
+T 26 bi 2 off 4784128 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name gate-0 (reshaped)
+T 27 bi 2 off 2621440 size 2097152 type 0 flags 0x0 ne 128 128 32 1 nb 4 512 65536 2097152 name state_predelta-0
+T 28 bi 4 off 98304 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l0 (reshaped)
+T 29 bi 5 off 98304 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 30 bi 2 off 23604352 size 2113536 type 0 flags 0x0 ne 4096 129 1 1 nb 4 16384 2113536 2113536 name node_49
+T 31 bi 2 off 23604352 size 16384 type 0 flags 0x0 ne 128 32 1 1 nb 4 512 16384 16384 name attn_output-0
+T 32 bi 0 off 375529728 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.0.ssm_norm.weight
+T 33 bi 2 off 15215744 size 16384 type 0 flags 0x0 ne 128 32 1 1 nb 4 512 16384 16384 name z-0 (reshaped)
+T 34 bi 2 off 11021440 size 16384 type 0 flags 0x0 ne 128 32 1 1 nb 4 512 16384 16384 name node_59
+T 35 bi 0 off 375530240 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.0.ssm_out.weight
+T 36 bi 2 off 11021440 size 16384 type 0 flags 0x0 ne 4096 1 1 1 nb 4 16384 16384 16384 name final_output-0
+T 37 bi 0 off 357601280 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.0.post_attention_norm.weight
+T 38 bi 0 off 381428480 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.0.ffn_gate.weight
+T 39 bi 2 off 11021440 size 36864 type 0 flags 0x0 ne 9216 1 1 1 nb 4 36864 36864 36864 name ffn_gate-0
+T 40 bi 0 off 407970560 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.0.ffn_up.weight
+T 41 bi 2 off 20458624 size 36864 type 0 flags 0x0 ne 9216 1 1 1 nb 4 36864 36864 36864 name ffn_up-0
+T 42 bi 2 off 29895808 size 36864 type 0 flags 0x0 ne 9216 1 1 1 nb 4 36864 36864 36864 name ffn_swiglu-0
+T 43 bi 0 off 394699520 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.0.ffn_down.weight
+T 44 bi 2 off 2621440 size 10240 type 0 flags 0x0 ne 2560 1 1 1 nb 4 10240 10240 10240 name norm-1
+T 45 bi 0 off 421241600 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.1.attn_norm.weight
+T 46 bi 0 off 421262080 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.1.attn_qkv.weight
+T 47 bi 0 off 439134208 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.1.ssm_alpha.weight
+T 48 bi 2 off 7340032 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name node_106
+T 49 bi 0 off 439088128 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.1.ssm_beta.weight
+T 50 bi 2 off 7372800 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name node_112
+T 51 bi 0 off 433058560 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.1.attn_gate.weight
+T 52 bi 4 off 2195456 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l1 (reshaped)
+T 53 bi 0 off 438956800 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.1.ssm_conv1d.weight
+T 54 bi 5 off 2195456 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 55 bi 0 off 439087872 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.1.ssm_dt.bias
+T 56 bi 0 off 439088000 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.1.ssm_a
+T 57 bi 2 off 7372800 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name beta-1
+T 58 bi 2 off 7405568 size 128 type 0 flags 0x0 ne 32 1 1 1 nb 4 128 128 128 name gate-1
+T 59 bi 2 off 7340032 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name beta_sigmoid-1
+T 60 bi 2 off 7405568 size 128 type 0 flags 0x0 ne 1 32 1 1 nb 4 4 128 128 name gate-1 (reshaped)
+T 61 bi 2 off 5242880 size 2097152 type 0 flags 0x0 ne 128 128 32 1 nb 4 512 65536 2097152 name state_predelta-1
+T 62 bi 4 off 2293760 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l1 (reshaped)
+T 63 bi 5 off 2293760 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 64 bi 0 off 439180288 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.1.ssm_norm.weight
+T 65 bi 0 off 439180800 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.1.ssm_out.weight
+T 66 bi 0 off 421251840 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.1.post_attention_norm.weight
+T 67 bi 0 off 445079040 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.1.ffn_gate.weight
+T 68 bi 0 off 471621120 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.1.ffn_up.weight
+T 69 bi 0 off 458350080 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.1.ffn_down.weight
+T 70 bi 0 off 484892160 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.2.attn_norm.weight
+T 71 bi 0 off 484912640 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.2.attn_qkv.weight
+T 72 bi 0 off 502784768 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.2.ssm_alpha.weight
+T 73 bi 0 off 502738688 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.2.ssm_beta.weight
+T 74 bi 0 off 496709120 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.2.attn_gate.weight
+T 75 bi 4 off 4390912 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l2 (reshaped)
+T 76 bi 0 off 502607360 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.2.ssm_conv1d.weight
+T 77 bi 5 off 4390912 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 78 bi 0 off 502738432 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.2.ssm_dt.bias
+T 79 bi 0 off 502738560 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.2.ssm_a
+T 80 bi 4 off 4489216 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l2 (reshaped)
+T 81 bi 5 off 4489216 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 82 bi 0 off 502830848 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.2.ssm_norm.weight
+T 83 bi 0 off 502831360 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.2.ssm_out.weight
+T 84 bi 0 off 484902400 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.2.post_attention_norm.weight
+T 85 bi 0 off 508729600 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.2.ffn_gate.weight
+T 86 bi 0 off 535271680 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.2.ffn_up.weight
+T 87 bi 0 off 522000640 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.2.ffn_down.weight
+T 88 bi 0 off 548542720 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.3.attn_norm.weight
+T 89 bi 0 off 548563200 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.3.attn_q.weight
+T 90 bi 0 off 561834240 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.3.attn_v.weight
+T 91 bi 2 off 5242880 size 4096 type 0 flags 0x0 ne 1024 1 1 1 nb 4 4096 4096 4096 name Vcur-3
+T 92 bi 0 off 560359680 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.3.attn_k.weight
+T 93 bi 2 off 6291456 size 4096 type 0 flags 0x0 ne 1024 1 1 1 nb 4 4096 4096 4096 name Kcur-3
+T 94 bi 2 off 11021440 size 31744 type 0 flags 0x0 ne 256 16 1 1 nb 4 2048 32768 32768 name Qcur_reshaped-3
+T 95 bi 0 off 569207040 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.3.attn_q_norm.weight
+T 96 bi 2 off 19410048 size 16384 type 0 flags 0x0 ne 256 16 1 1 nb 4 1024 16384 16384 name Qcur_normed-3
+T 97 bi 2 off 7866496 size 16 type 26 flags 0x0 ne 4 1 1 1 nb 4 16 16 16 name HTP0#inp_pos#0
+T 98 bi 2 off 6291456 size 4096 type 0 flags 0x0 ne 256 4 1 1 nb 4 1024 4096 4096 name Kcur-3 (reshaped)
+T 99 bi 2 off 2621440 size 4096 type 0 flags 0x0 ne 256 4 1 1 nb 4 1024 4096 4096 name norm-3
+T 100 bi 0 off 569208064 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.3.attn_k_norm.weight
+T 101 bi 2 off 2621440 size 4096 type 0 flags 0x0 ne 1024 1 1 1 nb 4 4096 4096 4096 name Kcur-3 (view)
+T 102 bi 2 off 7870592 size 8 type 27 flags 0x0 ne 1 1 1 1 nb 8 8 8 8 name HTP0#attn_inp_k_idxs#0
+T 103 bi 6 off 0 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l3
+T 104 bi 2 off 7872640 size 8 type 27 flags 0x0 ne 1 1 1 1 nb 8 8 8 8 name HTP0#attn_inp_v_idxs#0
+T 105 bi 6 off 2097152 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l3
+T 106 bi 2 off 19410048 size 16384 type 0 flags 0x0 ne 256 1 16 1 nb 4 16384 1024 16384 name Qcur-3 (view) (permuted)
+T 107 bi 6 off 0 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l3 (view) (permuted)
+T 108 bi 6 off 2097152 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l3 (view) (permuted)
+T 109 bi 2 off 7874688 size 2048 type 1 flags 0x0 ne 1024 1 1 1 nb 2 2048 2048 2048 name HTP0#attn_inp_kq_mask#0
+T 110 bi 2 off 2621440 size 16384 type 0 flags 0x0 ne 256 16 1 1 nb 4 1024 16384 16384 name node_229
+T 111 bi 2 off 2621440 size 16384 type 0 flags 0x0 ne 4096 1 1 1 nb 4 16384 16384 16384 name attn_pregate-3
+T 112 bi 2 off 11022464 size 31744 type 0 flags 0x0 ne 256 16 1 1 nb 4 2048 32768 32768 name Qcur_full-3 (view)
+T 113 bi 2 off 19410048 size 16384 type 0 flags 0x0 ne 4096 1 1 1 nb 4 16384 16384 16384 name attn_gated-3
+T 114 bi 0 off 563308800 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.3.attn_output.weight
+T 115 bi 0 off 548552960 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.3.post_attention_norm.weight
+T 116 bi 0 off 569209088 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.3.ffn_gate.weight
+T 117 bi 0 off 595751168 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.3.ffn_up.weight
+T 118 bi 0 off 582480128 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.3.ffn_down.weight
+T 119 bi 0 off 609022208 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.4.attn_norm.weight
+T 120 bi 0 off 609042688 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.4.attn_qkv.weight
+T 121 bi 0 off 626914816 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.4.ssm_alpha.weight
+T 122 bi 0 off 626868736 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.4.ssm_beta.weight
+T 123 bi 0 off 620839168 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.4.attn_gate.weight
+T 124 bi 4 off 6586368 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l4 (reshaped)
+T 125 bi 0 off 626737408 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.4.ssm_conv1d.weight
+T 126 bi 5 off 6586368 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 127 bi 0 off 626868480 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.4.ssm_dt.bias
+T 128 bi 0 off 626868608 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.4.ssm_a
+T 129 bi 4 off 6684672 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l4 (reshaped)
+T 130 bi 5 off 6684672 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 131 bi 0 off 626960896 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.4.ssm_norm.weight
+T 132 bi 0 off 626961408 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.4.ssm_out.weight
+T 133 bi 0 off 609032448 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.4.post_attention_norm.weight
+T 134 bi 0 off 632859648 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.4.ffn_gate.weight
+T 135 bi 0 off 659401728 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.4.ffn_up.weight
+T 136 bi 0 off 646130688 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.4.ffn_down.weight
+T 137 bi 0 off 672672768 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.5.attn_norm.weight
+T 138 bi 0 off 672693248 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.5.attn_qkv.weight
+T 139 bi 0 off 690565376 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.5.ssm_alpha.weight
+T 140 bi 0 off 690519296 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.5.ssm_beta.weight
+T 141 bi 0 off 684489728 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.5.attn_gate.weight
+T 142 bi 4 off 8781824 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l5 (reshaped)
+T 143 bi 0 off 690387968 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.5.ssm_conv1d.weight
+T 144 bi 5 off 8781824 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 145 bi 0 off 690519040 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.5.ssm_dt.bias
+T 146 bi 0 off 690519168 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.5.ssm_a
+T 147 bi 4 off 8880128 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l5 (reshaped)
+T 148 bi 5 off 8880128 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 149 bi 0 off 690611456 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.5.ssm_norm.weight
+T 150 bi 0 off 690611968 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.5.ssm_out.weight
+T 151 bi 0 off 672683008 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.5.post_attention_norm.weight
+T 152 bi 0 off 696510208 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.5.ffn_gate.weight
+T 153 bi 0 off 723052288 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.5.ffn_up.weight
+T 154 bi 0 off 709781248 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.5.ffn_down.weight
+T 155 bi 0 off 736323328 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.6.attn_norm.weight
+T 156 bi 0 off 736343808 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.6.attn_qkv.weight
+T 157 bi 0 off 754215936 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.6.ssm_alpha.weight
+T 158 bi 0 off 754169856 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.6.ssm_beta.weight
+T 159 bi 0 off 748140288 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.6.attn_gate.weight
+T 160 bi 4 off 10977280 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l6 (reshaped)
+T 161 bi 0 off 754038528 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.6.ssm_conv1d.weight
+T 162 bi 5 off 10977280 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 163 bi 0 off 754169600 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.6.ssm_dt.bias
+T 164 bi 0 off 754169728 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.6.ssm_a
+T 165 bi 4 off 11075584 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l6 (reshaped)
+T 166 bi 5 off 11075584 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 167 bi 0 off 754262016 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.6.ssm_norm.weight
+T 168 bi 0 off 754262528 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.6.ssm_out.weight
+T 169 bi 0 off 736333568 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.6.post_attention_norm.weight
+T 170 bi 0 off 760160768 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.6.ffn_gate.weight
+T 171 bi 0 off 786702848 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.6.ffn_up.weight
+T 172 bi 0 off 773431808 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.6.ffn_down.weight
+T 173 bi 0 off 799973888 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.7.attn_norm.weight
+T 174 bi 0 off 799994368 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.7.attn_q.weight
+T 175 bi 0 off 813265408 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.7.attn_v.weight
+T 176 bi 0 off 811790848 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.7.attn_k.weight
+T 177 bi 0 off 820638208 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.7.attn_q_norm.weight
+T 178 bi 2 off 0 size 4096 type 0 flags 0x0 ne 256 4 1 1 nb 4 1024 4096 4096 name norm-7
+T 179 bi 0 off 820639232 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.7.attn_k_norm.weight
+T 180 bi 2 off 0 size 4096 type 0 flags 0x0 ne 1024 1 1 1 nb 4 4096 4096 4096 name Kcur-7 (view)
+T 181 bi 6 off 4194304 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l7
+T 182 bi 6 off 6291456 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l7
+T 183 bi 6 off 4194304 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l7 (view) (permuted)
+T 184 bi 6 off 6291456 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l7 (view) (permuted)
+T 185 bi 2 off 23604352 size 16384 type 0 flags 0x0 ne 256 16 1 1 nb 4 1024 16384 16384 name node_469
+T 186 bi 2 off 23604352 size 16384 type 0 flags 0x0 ne 4096 1 1 1 nb 4 16384 16384 16384 name attn_pregate-7
+T 187 bi 0 off 814739968 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.7.attn_output.weight
+T 188 bi 0 off 799984128 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.7.post_attention_norm.weight
+T 189 bi 0 off 820640256 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.7.ffn_gate.weight
+T 190 bi 0 off 847182336 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.7.ffn_up.weight
+T 191 bi 0 off 833911296 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.7.ffn_down.weight
+T 192 bi 0 off 860453376 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.8.attn_norm.weight
+T 193 bi 0 off 860473856 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.8.attn_qkv.weight
+T 194 bi 0 off 878345984 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.8.ssm_alpha.weight
+T 195 bi 0 off 878299904 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.8.ssm_beta.weight
+T 196 bi 0 off 872270336 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.8.attn_gate.weight
+T 197 bi 4 off 13172736 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l8 (reshaped)
+T 198 bi 0 off 878168576 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.8.ssm_conv1d.weight
+T 199 bi 5 off 13172736 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 200 bi 0 off 878299648 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.8.ssm_dt.bias
+T 201 bi 0 off 878299776 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.8.ssm_a
+T 202 bi 4 off 13271040 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l8 (reshaped)
+T 203 bi 5 off 13271040 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 204 bi 0 off 878392064 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.8.ssm_norm.weight
+T 205 bi 0 off 878392576 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.8.ssm_out.weight
+T 206 bi 0 off 860463616 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.8.post_attention_norm.weight
+T 207 bi 0 off 884290816 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.8.ffn_gate.weight
+T 208 bi 0 off 910832896 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.8.ffn_up.weight
+T 209 bi 0 off 897561856 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.8.ffn_down.weight
+T 210 bi 0 off 924103936 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.9.attn_norm.weight
+T 211 bi 0 off 924124416 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.9.attn_qkv.weight
+T 212 bi 0 off 941996544 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.9.ssm_alpha.weight
+T 213 bi 0 off 941950464 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.9.ssm_beta.weight
+T 214 bi 0 off 935920896 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.9.attn_gate.weight
+T 215 bi 4 off 15368192 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l9 (reshaped)
+T 216 bi 0 off 941819136 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.9.ssm_conv1d.weight
+T 217 bi 5 off 15368192 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 218 bi 0 off 941950208 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.9.ssm_dt.bias
+T 219 bi 0 off 941950336 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.9.ssm_a
+T 220 bi 4 off 15466496 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l9 (reshaped)
+T 221 bi 5 off 15466496 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 222 bi 0 off 942042624 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.9.ssm_norm.weight
+T 223 bi 0 off 942043136 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.9.ssm_out.weight
+T 224 bi 0 off 924114176 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.9.post_attention_norm.weight
+T 225 bi 0 off 947941376 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.9.ffn_gate.weight
+T 226 bi 0 off 974483456 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.9.ffn_up.weight
+T 227 bi 0 off 961212416 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.9.ffn_down.weight
+T 228 bi 0 off 987754496 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.10.attn_norm.weight
+T 229 bi 0 off 987774976 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.10.attn_qkv.weight
+T 230 bi 0 off 1005647104 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.10.ssm_alpha.weight
+T 231 bi 0 off 1005601024 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.10.ssm_beta.weight
+T 232 bi 0 off 999571456 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.10.attn_gate.weight
+T 233 bi 4 off 17563648 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l10 (reshaped)
+T 234 bi 0 off 1005469696 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.10.ssm_conv1d.weight
+T 235 bi 5 off 17563648 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 236 bi 0 off 1005600768 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.10.ssm_dt.bias
+T 237 bi 0 off 1005600896 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.10.ssm_a
+T 238 bi 4 off 17661952 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l10 (reshaped)
+T 239 bi 5 off 17661952 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 240 bi 0 off 1005693184 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.10.ssm_norm.weight
+T 241 bi 0 off 1005693696 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.10.ssm_out.weight
+T 242 bi 0 off 987764736 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.10.post_attention_norm.weight
+T 243 bi 0 off 1011591936 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.10.ffn_gate.weight
+T 244 bi 0 off 1038134016 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.10.ffn_up.weight
+T 245 bi 0 off 1024862976 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.10.ffn_down.weight
+T 246 bi 0 off 1051405056 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.11.attn_norm.weight
+T 247 bi 0 off 1051425536 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.11.attn_q.weight
+T 248 bi 0 off 1064696576 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.11.attn_v.weight
+T 249 bi 0 off 1063222016 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.11.attn_k.weight
+T 250 bi 0 off 1072069376 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.11.attn_q_norm.weight
+T 251 bi 0 off 1072070400 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.11.attn_k_norm.weight
+T 252 bi 6 off 8388608 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l11
+T 253 bi 6 off 10485760 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l11
+T 254 bi 6 off 8388608 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l11 (view) (permuted)
+T 255 bi 6 off 10485760 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l11 (view) (permuted)
+T 256 bi 0 off 1066171136 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.11.attn_output.weight
+T 257 bi 0 off 1051415296 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.11.post_attention_norm.weight
+T 258 bi 1 off 0 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.11.ffn_gate.weight
+T 259 bi 1 off 26542080 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.11.ffn_up.weight
+T 260 bi 1 off 13271040 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.11.ffn_down.weight
+T 261 bi 1 off 39813120 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.12.attn_norm.weight
+T 262 bi 1 off 39833600 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.12.attn_qkv.weight
+T 263 bi 1 off 57705728 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.12.ssm_alpha.weight
+T 264 bi 1 off 57659648 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.12.ssm_beta.weight
+T 265 bi 1 off 51630080 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.12.attn_gate.weight
+T 266 bi 4 off 19759104 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l12 (reshaped)
+T 267 bi 1 off 57528320 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.12.ssm_conv1d.weight
+T 268 bi 5 off 19759104 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 269 bi 1 off 57659392 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.12.ssm_dt.bias
+T 270 bi 1 off 57659520 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.12.ssm_a
+T 271 bi 4 off 19857408 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l12 (reshaped)
+T 272 bi 5 off 19857408 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 273 bi 1 off 57751808 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.12.ssm_norm.weight
+T 274 bi 1 off 57752320 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.12.ssm_out.weight
+T 275 bi 1 off 39823360 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.12.post_attention_norm.weight
+T 276 bi 1 off 63650560 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.12.ffn_gate.weight
+T 277 bi 1 off 90192640 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.12.ffn_up.weight
+T 278 bi 1 off 76921600 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.12.ffn_down.weight
+T 279 bi 1 off 103463680 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.13.attn_norm.weight
+T 280 bi 1 off 103484160 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.13.attn_qkv.weight
+T 281 bi 1 off 121356288 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.13.ssm_alpha.weight
+T 282 bi 1 off 121310208 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.13.ssm_beta.weight
+T 283 bi 1 off 115280640 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.13.attn_gate.weight
+T 284 bi 4 off 21954560 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l13 (reshaped)
+T 285 bi 1 off 121178880 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.13.ssm_conv1d.weight
+T 286 bi 5 off 21954560 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 287 bi 1 off 121309952 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.13.ssm_dt.bias
+T 288 bi 1 off 121310080 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.13.ssm_a
+T 289 bi 4 off 22052864 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l13 (reshaped)
+T 290 bi 5 off 22052864 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 291 bi 1 off 121402368 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.13.ssm_norm.weight
+T 292 bi 1 off 121402880 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.13.ssm_out.weight
+T 293 bi 1 off 103473920 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.13.post_attention_norm.weight
+T 294 bi 1 off 127301120 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.13.ffn_gate.weight
+T 295 bi 1 off 153843200 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.13.ffn_up.weight
+T 296 bi 1 off 140572160 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.13.ffn_down.weight
+T 297 bi 1 off 167114240 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.14.attn_norm.weight
+T 298 bi 1 off 167134720 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.14.attn_qkv.weight
+T 299 bi 1 off 185006848 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.14.ssm_alpha.weight
+T 300 bi 1 off 184960768 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.14.ssm_beta.weight
+T 301 bi 1 off 178931200 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.14.attn_gate.weight
+T 302 bi 4 off 24150016 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l14 (reshaped)
+T 303 bi 1 off 184829440 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.14.ssm_conv1d.weight
+T 304 bi 5 off 24150016 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 305 bi 1 off 184960512 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.14.ssm_dt.bias
+T 306 bi 1 off 184960640 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.14.ssm_a
+T 307 bi 4 off 24248320 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l14 (reshaped)
+T 308 bi 5 off 24248320 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 309 bi 1 off 185052928 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.14.ssm_norm.weight
+T 310 bi 1 off 185053440 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.14.ssm_out.weight
+T 311 bi 1 off 167124480 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.14.post_attention_norm.weight
+T 312 bi 1 off 190951680 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.14.ffn_gate.weight
+T 313 bi 1 off 217493760 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.14.ffn_up.weight
+T 314 bi 1 off 204222720 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.14.ffn_down.weight
+T 315 bi 1 off 230764800 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.15.attn_norm.weight
+T 316 bi 1 off 230785280 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.15.attn_q.weight
+T 317 bi 1 off 244056320 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.15.attn_v.weight
+T 318 bi 1 off 242581760 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.15.attn_k.weight
+T 319 bi 1 off 251429120 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.15.attn_q_norm.weight
+T 320 bi 1 off 251430144 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.15.attn_k_norm.weight
+T 321 bi 6 off 12582912 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l15
+T 322 bi 6 off 14680064 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l15
+T 323 bi 6 off 12582912 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l15 (view) (permuted)
+T 324 bi 6 off 14680064 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l15 (view) (permuted)
+T 325 bi 1 off 245530880 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.15.attn_output.weight
+T 326 bi 1 off 230775040 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.15.post_attention_norm.weight
+T 327 bi 1 off 251431168 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.15.ffn_gate.weight
+T 328 bi 1 off 277973248 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.15.ffn_up.weight
+T 329 bi 1 off 264702208 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.15.ffn_down.weight
+T 330 bi 1 off 291244288 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.16.attn_norm.weight
+T 331 bi 1 off 291264768 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.16.attn_qkv.weight
+T 332 bi 1 off 309136896 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.16.ssm_alpha.weight
+T 333 bi 1 off 309090816 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.16.ssm_beta.weight
+T 334 bi 1 off 303061248 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.16.attn_gate.weight
+T 335 bi 4 off 26345472 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l16 (reshaped)
+T 336 bi 1 off 308959488 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.16.ssm_conv1d.weight
+T 337 bi 5 off 26345472 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 338 bi 1 off 309090560 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.16.ssm_dt.bias
+T 339 bi 1 off 309090688 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.16.ssm_a
+T 340 bi 4 off 26443776 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l16 (reshaped)
+T 341 bi 5 off 26443776 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 342 bi 1 off 309182976 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.16.ssm_norm.weight
+T 343 bi 1 off 309183488 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.16.ssm_out.weight
+T 344 bi 1 off 291254528 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.16.post_attention_norm.weight
+T 345 bi 1 off 315081728 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.16.ffn_gate.weight
+T 346 bi 1 off 341623808 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.16.ffn_up.weight
+T 347 bi 1 off 328352768 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.16.ffn_down.weight
+T 348 bi 1 off 354894848 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.17.attn_norm.weight
+T 349 bi 1 off 354915328 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.17.attn_qkv.weight
+T 350 bi 1 off 372787456 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.17.ssm_alpha.weight
+T 351 bi 1 off 372741376 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.17.ssm_beta.weight
+T 352 bi 1 off 366711808 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.17.attn_gate.weight
+T 353 bi 4 off 28540928 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l17 (reshaped)
+T 354 bi 1 off 372610048 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.17.ssm_conv1d.weight
+T 355 bi 5 off 28540928 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 356 bi 1 off 372741120 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.17.ssm_dt.bias
+T 357 bi 1 off 372741248 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.17.ssm_a
+T 358 bi 4 off 28639232 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l17 (reshaped)
+T 359 bi 5 off 28639232 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 360 bi 1 off 372833536 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.17.ssm_norm.weight
+T 361 bi 1 off 372834048 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.17.ssm_out.weight
+T 362 bi 1 off 354905088 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.17.post_attention_norm.weight
+T 363 bi 1 off 378732288 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.17.ffn_gate.weight
+T 364 bi 1 off 405274368 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.17.ffn_up.weight
+T 365 bi 1 off 392003328 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.17.ffn_down.weight
+T 366 bi 1 off 418545408 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.18.attn_norm.weight
+T 367 bi 1 off 418565888 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.18.attn_qkv.weight
+T 368 bi 1 off 436438016 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.18.ssm_alpha.weight
+T 369 bi 1 off 436391936 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.18.ssm_beta.weight
+T 370 bi 1 off 430362368 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.18.attn_gate.weight
+T 371 bi 4 off 30736384 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l18 (reshaped)
+T 372 bi 1 off 436260608 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.18.ssm_conv1d.weight
+T 373 bi 5 off 30736384 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 374 bi 1 off 436391680 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.18.ssm_dt.bias
+T 375 bi 1 off 436391808 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.18.ssm_a
+T 376 bi 4 off 30834688 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l18 (reshaped)
+T 377 bi 5 off 30834688 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 378 bi 1 off 436484096 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.18.ssm_norm.weight
+T 379 bi 1 off 436484608 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.18.ssm_out.weight
+T 380 bi 1 off 418555648 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.18.post_attention_norm.weight
+T 381 bi 1 off 442382848 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.18.ffn_gate.weight
+T 382 bi 1 off 468924928 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.18.ffn_up.weight
+T 383 bi 1 off 455653888 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.18.ffn_down.weight
+T 384 bi 1 off 482195968 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.19.attn_norm.weight
+T 385 bi 1 off 482216448 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.19.attn_q.weight
+T 386 bi 1 off 495487488 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.19.attn_v.weight
+T 387 bi 1 off 494012928 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.19.attn_k.weight
+T 388 bi 1 off 502860288 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.19.attn_q_norm.weight
+T 389 bi 1 off 502861312 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.19.attn_k_norm.weight
+T 390 bi 6 off 16777216 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l19
+T 391 bi 6 off 18874368 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l19
+T 392 bi 6 off 16777216 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l19 (view) (permuted)
+T 393 bi 6 off 18874368 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l19 (view) (permuted)
+T 394 bi 1 off 496962048 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.19.attn_output.weight
+T 395 bi 1 off 482206208 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.19.post_attention_norm.weight
+T 396 bi 1 off 502862336 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.19.ffn_gate.weight
+T 397 bi 1 off 529404416 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.19.ffn_up.weight
+T 398 bi 1 off 516133376 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.19.ffn_down.weight
+T 399 bi 1 off 542675456 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.20.attn_norm.weight
+T 400 bi 1 off 542695936 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.20.attn_qkv.weight
+T 401 bi 1 off 560568064 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.20.ssm_alpha.weight
+T 402 bi 1 off 560521984 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.20.ssm_beta.weight
+T 403 bi 1 off 554492416 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.20.attn_gate.weight
+T 404 bi 4 off 32931840 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l20 (reshaped)
+T 405 bi 1 off 560390656 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.20.ssm_conv1d.weight
+T 406 bi 5 off 32931840 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 407 bi 1 off 560521728 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.20.ssm_dt.bias
+T 408 bi 1 off 560521856 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.20.ssm_a
+T 409 bi 4 off 33030144 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l20 (reshaped)
+T 410 bi 5 off 33030144 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 411 bi 1 off 560614144 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.20.ssm_norm.weight
+T 412 bi 1 off 560614656 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.20.ssm_out.weight
+T 413 bi 1 off 542685696 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.20.post_attention_norm.weight
+T 414 bi 1 off 566512896 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.20.ffn_gate.weight
+T 415 bi 1 off 593054976 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.20.ffn_up.weight
+T 416 bi 1 off 579783936 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.20.ffn_down.weight
+T 417 bi 1 off 606326016 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.21.attn_norm.weight
+T 418 bi 1 off 606346496 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.21.attn_qkv.weight
+T 419 bi 1 off 624218624 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.21.ssm_alpha.weight
+T 420 bi 1 off 624172544 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.21.ssm_beta.weight
+T 421 bi 1 off 618142976 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.21.attn_gate.weight
+T 422 bi 4 off 35127296 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l21 (reshaped)
+T 423 bi 1 off 624041216 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.21.ssm_conv1d.weight
+T 424 bi 5 off 35127296 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 425 bi 1 off 624172288 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.21.ssm_dt.bias
+T 426 bi 1 off 624172416 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.21.ssm_a
+T 427 bi 4 off 35225600 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l21 (reshaped)
+T 428 bi 5 off 35225600 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 429 bi 1 off 624264704 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.21.ssm_norm.weight
+T 430 bi 1 off 624265216 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.21.ssm_out.weight
+T 431 bi 1 off 606336256 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.21.post_attention_norm.weight
+T 432 bi 1 off 630163456 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.21.ffn_gate.weight
+T 433 bi 1 off 656705536 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.21.ffn_up.weight
+T 434 bi 1 off 643434496 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.21.ffn_down.weight
+T 435 bi 1 off 669976576 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.22.attn_norm.weight
+T 436 bi 1 off 669997056 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.22.attn_qkv.weight
+T 437 bi 1 off 687869184 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.22.ssm_alpha.weight
+T 438 bi 1 off 687823104 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.22.ssm_beta.weight
+T 439 bi 1 off 681793536 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.22.attn_gate.weight
+T 440 bi 4 off 37322752 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l22 (reshaped)
+T 441 bi 1 off 687691776 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.22.ssm_conv1d.weight
+T 442 bi 5 off 37322752 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 443 bi 1 off 687822848 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.22.ssm_dt.bias
+T 444 bi 1 off 687822976 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.22.ssm_a
+T 445 bi 4 off 37421056 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l22 (reshaped)
+T 446 bi 5 off 37421056 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 447 bi 1 off 687915264 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.22.ssm_norm.weight
+T 448 bi 1 off 687915776 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.22.ssm_out.weight
+T 449 bi 1 off 669986816 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.22.post_attention_norm.weight
+T 450 bi 1 off 693814016 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.22.ffn_gate.weight
+T 451 bi 1 off 720356096 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.22.ffn_up.weight
+T 452 bi 1 off 707085056 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.22.ffn_down.weight
+T 453 bi 1 off 733627136 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.23.attn_norm.weight
+T 454 bi 1 off 733647616 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.23.attn_q.weight
+T 455 bi 1 off 746918656 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.23.attn_v.weight
+T 456 bi 1 off 745444096 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.23.attn_k.weight
+T 457 bi 1 off 754291456 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.23.attn_q_norm.weight
+T 458 bi 1 off 754292480 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.23.attn_k_norm.weight
+T 459 bi 6 off 20971520 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l23
+T 460 bi 6 off 23068672 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l23
+T 461 bi 6 off 20971520 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l23 (view) (permuted)
+T 462 bi 6 off 23068672 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l23 (view) (permuted)
+T 463 bi 1 off 748393216 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.23.attn_output.weight
+T 464 bi 1 off 733637376 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.23.post_attention_norm.weight
+T 465 bi 1 off 754293504 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.23.ffn_gate.weight
+T 466 bi 1 off 780835584 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.23.ffn_up.weight
+T 467 bi 1 off 767564544 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.23.ffn_down.weight
+T 468 bi 1 off 794106624 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.24.attn_norm.weight
+T 469 bi 1 off 794127104 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.24.attn_qkv.weight
+T 470 bi 1 off 811999232 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.24.ssm_alpha.weight
+T 471 bi 1 off 811953152 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.24.ssm_beta.weight
+T 472 bi 1 off 805923584 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.24.attn_gate.weight
+T 473 bi 4 off 39518208 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l24 (reshaped)
+T 474 bi 1 off 811821824 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.24.ssm_conv1d.weight
+T 475 bi 5 off 39518208 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 476 bi 1 off 811952896 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.24.ssm_dt.bias
+T 477 bi 1 off 811953024 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.24.ssm_a
+T 478 bi 4 off 39616512 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l24 (reshaped)
+T 479 bi 5 off 39616512 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 480 bi 1 off 812045312 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.24.ssm_norm.weight
+T 481 bi 1 off 812045824 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.24.ssm_out.weight
+T 482 bi 1 off 794116864 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.24.post_attention_norm.weight
+T 483 bi 1 off 817944064 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.24.ffn_gate.weight
+T 484 bi 1 off 844486144 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.24.ffn_up.weight
+T 485 bi 1 off 831215104 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.24.ffn_down.weight
+T 486 bi 1 off 857757184 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.25.attn_norm.weight
+T 487 bi 1 off 857777664 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.25.attn_qkv.weight
+T 488 bi 1 off 875649792 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.25.ssm_alpha.weight
+T 489 bi 1 off 875603712 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.25.ssm_beta.weight
+T 490 bi 1 off 869574144 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.25.attn_gate.weight
+T 491 bi 4 off 41713664 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l25 (reshaped)
+T 492 bi 1 off 875472384 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.25.ssm_conv1d.weight
+T 493 bi 5 off 41713664 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 494 bi 1 off 875603456 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.25.ssm_dt.bias
+T 495 bi 1 off 875603584 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.25.ssm_a
+T 496 bi 4 off 41811968 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l25 (reshaped)
+T 497 bi 5 off 41811968 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 498 bi 1 off 875695872 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.25.ssm_norm.weight
+T 499 bi 1 off 875696384 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.25.ssm_out.weight
+T 500 bi 1 off 857767424 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.25.post_attention_norm.weight
+T 501 bi 1 off 881594624 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.25.ffn_gate.weight
+T 502 bi 1 off 908136704 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.25.ffn_up.weight
+T 503 bi 1 off 894865664 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.25.ffn_down.weight
+T 504 bi 1 off 921407744 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.26.attn_norm.weight
+T 505 bi 1 off 921428224 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.26.attn_qkv.weight
+T 506 bi 1 off 939300352 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.26.ssm_alpha.weight
+T 507 bi 1 off 939254272 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.26.ssm_beta.weight
+T 508 bi 1 off 933224704 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.26.attn_gate.weight
+T 509 bi 4 off 43909120 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l26 (reshaped)
+T 510 bi 1 off 939122944 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.26.ssm_conv1d.weight
+T 511 bi 5 off 43909120 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 512 bi 1 off 939254016 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.26.ssm_dt.bias
+T 513 bi 1 off 939254144 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.26.ssm_a
+T 514 bi 4 off 44007424 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l26 (reshaped)
+T 515 bi 5 off 44007424 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 516 bi 1 off 939346432 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.26.ssm_norm.weight
+T 517 bi 1 off 939346944 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.26.ssm_out.weight
+T 518 bi 1 off 921417984 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.26.post_attention_norm.weight
+T 519 bi 1 off 945245184 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.26.ffn_gate.weight
+T 520 bi 1 off 971787264 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.26.ffn_up.weight
+T 521 bi 1 off 958516224 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.26.ffn_down.weight
+T 522 bi 1 off 985058304 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.27.attn_norm.weight
+T 523 bi 1 off 985078784 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.27.attn_q.weight
+T 524 bi 1 off 998349824 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.27.attn_v.weight
+T 525 bi 1 off 996875264 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.27.attn_k.weight
+T 526 bi 1 off 1005722624 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.27.attn_q_norm.weight
+T 527 bi 1 off 1005723648 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.27.attn_k_norm.weight
+T 528 bi 6 off 25165824 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l27
+T 529 bi 6 off 27262976 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l27
+T 530 bi 6 off 25165824 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l27 (view) (permuted)
+T 531 bi 6 off 27262976 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l27 (view) (permuted)
+T 532 bi 1 off 999824384 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.27.attn_output.weight
+T 533 bi 1 off 985068544 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.27.post_attention_norm.weight
+T 534 bi 1 off 1005724672 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.27.ffn_gate.weight
+T 535 bi 1 off 1032266752 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.27.ffn_up.weight
+T 536 bi 1 off 1018995712 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.27.ffn_down.weight
+T 537 bi 1 off 1045537792 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.28.attn_norm.weight
+T 538 bi 1 off 1045558272 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.28.attn_qkv.weight
+T 539 bi 1 off 1063430400 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.28.ssm_alpha.weight
+T 540 bi 1 off 1063384320 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.28.ssm_beta.weight
+T 541 bi 1 off 1057354752 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.28.attn_gate.weight
+T 542 bi 4 off 46104576 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l28 (reshaped)
+T 543 bi 1 off 1063252992 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.28.ssm_conv1d.weight
+T 544 bi 5 off 46104576 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 545 bi 1 off 1063384064 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.28.ssm_dt.bias
+T 546 bi 1 off 1063384192 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.28.ssm_a
+T 547 bi 4 off 46202880 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l28 (reshaped)
+T 548 bi 5 off 46202880 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 549 bi 1 off 1063476480 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.28.ssm_norm.weight
+T 550 bi 1 off 1063476992 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.28.ssm_out.weight
+T 551 bi 1 off 1045548032 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.28.post_attention_norm.weight
+T 552 bi 3 off 0 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.28.ffn_gate.weight
+T 553 bi 3 off 26542080 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.28.ffn_up.weight
+T 554 bi 3 off 13271040 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.28.ffn_down.weight
+T 555 bi 3 off 39813120 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.29.attn_norm.weight
+T 556 bi 3 off 39833600 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.29.attn_qkv.weight
+T 557 bi 3 off 57705728 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.29.ssm_alpha.weight
+T 558 bi 3 off 57659648 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.29.ssm_beta.weight
+T 559 bi 3 off 51630080 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.29.attn_gate.weight
+T 560 bi 4 off 48300032 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l29 (reshaped)
+T 561 bi 3 off 57528320 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.29.ssm_conv1d.weight
+T 562 bi 5 off 48300032 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 563 bi 3 off 57659392 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.29.ssm_dt.bias
+T 564 bi 3 off 57659520 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.29.ssm_a
+T 565 bi 4 off 48398336 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l29 (reshaped)
+T 566 bi 5 off 48398336 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 567 bi 3 off 57751808 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.29.ssm_norm.weight
+T 568 bi 3 off 57752320 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.29.ssm_out.weight
+T 569 bi 3 off 39823360 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.29.post_attention_norm.weight
+T 570 bi 3 off 63650560 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.29.ffn_gate.weight
+T 571 bi 3 off 90192640 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.29.ffn_up.weight
+T 572 bi 3 off 76921600 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.29.ffn_down.weight
+T 573 bi 3 off 103463680 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.30.attn_norm.weight
+T 574 bi 3 off 103484160 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.30.attn_qkv.weight
+T 575 bi 3 off 121356288 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.30.ssm_alpha.weight
+T 576 bi 3 off 121310208 size 46080 type 2 flags 0x403 ne 2560 32 1 1 nb 18 1440 46080 46080 name blk.30.ssm_beta.weight
+T 577 bi 3 off 115280640 size 5898240 type 2 flags 0x403 ne 2560 4096 1 1 nb 18 1440 5898240 5898240 name blk.30.attn_gate.weight
+T 578 bi 4 off 50495488 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name cache_r_l30 (reshaped)
+T 579 bi 3 off 121178880 size 131072 type 0 flags 0x1 ne 4 8192 1 1 nb 4 16 131072 131072 name blk.30.ssm_conv1d.weight
+T 580 bi 5 off 50495488 size 98304 type 0 flags 0x0 ne 24576 1 1 1 nb 4 98304 98304 98304 name rs_shadow
+T 581 bi 3 off 121309952 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.30.ssm_dt.bias
+T 582 bi 3 off 121310080 size 128 type 0 flags 0x1 ne 32 1 1 1 nb 4 128 128 128 name blk.30.ssm_a
+T 583 bi 4 off 50593792 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name cache_s_l30 (reshaped)
+T 584 bi 5 off 50593792 size 2097152 type 0 flags 0x0 ne 524288 1 1 1 nb 4 2097152 2097152 2097152 name rs_shadow
+T 585 bi 3 off 121402368 size 512 type 0 flags 0x1 ne 128 1 1 1 nb 4 512 512 512 name blk.30.ssm_norm.weight
+T 586 bi 3 off 121402880 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.30.ssm_out.weight
+T 587 bi 3 off 103473920 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.30.post_attention_norm.weight
+T 588 bi 3 off 127301120 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.30.ffn_gate.weight
+T 589 bi 3 off 153843200 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.30.ffn_up.weight
+T 590 bi 3 off 140572160 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.30.ffn_down.weight
+T 591 bi 3 off 167114240 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.31.attn_norm.weight
+T 592 bi 3 off 167134720 size 11796480 type 2 flags 0x403 ne 2560 8192 1 1 nb 18 1440 11796480 11796480 name blk.31.attn_q.weight
+T 593 bi 3 off 180405760 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.31.attn_v.weight
+T 594 bi 3 off 178931200 size 1474560 type 2 flags 0x403 ne 2560 1024 1 1 nb 18 1440 1474560 1474560 name blk.31.attn_k.weight
+T 595 bi 3 off 187778560 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.31.attn_q_norm.weight
+T 596 bi 3 off 187779584 size 1024 type 0 flags 0x1 ne 256 1 1 1 nb 4 1024 1024 1024 name blk.31.attn_k_norm.weight
+T 597 bi 6 off 29360128 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_k_l31
+T 598 bi 6 off 31457280 size 2097152 type 1 flags 0x0 ne 1024 1024 1 1 nb 2 2048 2097152 2097152 name cache_v_l31
+T 599 bi 6 off 29360128 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_k_l31 (view) (permuted)
+T 600 bi 6 off 31457280 size 2097152 type 1 flags 0x0 ne 256 1024 4 1 nb 2 2048 512 2097152 name cache_v_l31 (view) (permuted)
+T 601 bi 3 off 181880320 size 5898240 type 2 flags 0x403 ne 4096 2560 1 1 nb 18 2304 5898240 5898240 name blk.31.attn_output.weight
+T 602 bi 2 off 8398976 size 4 type 26 flags 0x0 ne 1 1 1 1 nb 4 4 4 4 name HTP0#out_ids#0
+T 603 bi 2 off 5242880 size 10240 type 0 flags 0x0 ne 2560 1 1 1 nb 4 10240 10240 10240 name node_1916
+T 604 bi 3 off 167124480 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name blk.31.post_attention_norm.weight
+T 605 bi 3 off 187780608 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.31.ffn_gate.weight
+T 606 bi 3 off 214322688 size 13271040 type 2 flags 0x403 ne 2560 9216 1 1 nb 18 1440 13271040 13271040 name blk.31.ffn_up.weight
+T 607 bi 3 off 201051648 size 13271040 type 2 flags 0x403 ne 9216 2560 1 1 nb 18 5184 13271040 13271040 name blk.31.ffn_down.weight
+T 608 bi 0 off 0 size 10240 type 0 flags 0x1 ne 2560 1 1 1 nb 4 10240 10240 10240 name output_norm.weight
+T 609 bi 0 off 10240 size 357580800 type 2 flags 0x3 ne 2560 248320 1 1 nb 18 1440 357580800 357580800 name token_embd.weight
+T 610 bi 2 off 11021440 size 993280 type 0 flags 0x0 ne 248320 1 1 1 nb 4 993280 993280 993280 name result_output
+O 0 op 10 flags 0x100 src 0 2 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 1 op 6 flags 0x200 src 3 5 7 9 1 -1 -1 -1 -1 -1 dst 4 6 8 10
+O 2 op 68 flags 0x0 src 11 12 13 14 15 -1 -1 -1 -1 -1 dst 4 11 -1 -1
+O 3 op 69 flags 0x0 src 16 17 6 18 19 20 -1 -1 -1 -1 dst 21 22 23 24
+O 4 op 48 flags 0x0 src 21 22 25 26 24 27 28 12 29 -1 dst 30 28 -1 -1
+O 5 op 70 flags 0x0 src 31 32 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 6 op 8 flags 0x0 src 35 36 0 -1 -1 -1 -1 -1 -1 -1 dst 0 -1 -1 -1
+O 7 op 10 flags 0x100 src 0 37 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 8 op 6 flags 0x200 src 38 40 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 9 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 10 op 8 flags 0x400 src 43 42 0 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 11 op 10 flags 0x100 src 1 45 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 12 op 6 flags 0x200 src 46 47 49 51 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 13 op 68 flags 0x0 src 52 12 13 53 54 -1 -1 -1 -1 -1 dst 4 52 -1 -1
+O 14 op 69 flags 0x0 src 16 17 48 55 56 57 -1 -1 -1 -1 dst 21 22 58 59
+O 15 op 48 flags 0x0 src 21 22 25 60 59 61 62 12 63 -1 dst 30 62 -1 -1
+O 16 op 70 flags 0x0 src 31 64 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 17 op 8 flags 0x0 src 65 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 18 op 10 flags 0x100 src 1 66 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 19 op 6 flags 0x200 src 67 68 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 20 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 21 op 8 flags 0x400 src 69 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 22 op 10 flags 0x100 src 44 70 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 23 op 6 flags 0x200 src 71 72 73 74 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 24 op 68 flags 0x0 src 75 12 13 76 77 -1 -1 -1 -1 -1 dst 4 75 -1 -1
+O 25 op 69 flags 0x0 src 16 17 48 78 79 57 -1 -1 -1 -1 dst 21 22 58 59
+O 26 op 48 flags 0x0 src 21 22 25 60 59 61 80 12 81 -1 dst 30 80 -1 -1
+O 27 op 70 flags 0x0 src 31 82 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 28 op 8 flags 0x0 src 83 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 29 op 10 flags 0x100 src 44 84 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 30 op 6 flags 0x200 src 85 86 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 31 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 32 op 8 flags 0x400 src 87 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 33 op 10 flags 0x100 src 1 88 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 34 op 6 flags 0x200 src 89 90 92 44 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 35 op 71 flags 0x0 src 94 95 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 36 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 37 op 10 flags 0x100 src 98 100 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 38 op 28 flags 0x200 src 99 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 39 op 30 flags 0x100 src 101 102 103 -1 -1 -1 -1 -1 -1 -1 dst 103 -1 -1 -1
+O 40 op 30 flags 0x800 src 91 104 105 -1 -1 -1 -1 -1 -1 -1 dst 105 -1 -1 -1
+O 41 op 29 flags 0x0 src 106 107 108 109 -1 -1 -1 -1 -1 -1 dst 110 -1 -1 -1
+O 42 op 72 flags 0x0 src 111 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 43 op 8 flags 0x0 src 114 113 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 44 op 10 flags 0x100 src 44 115 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 45 op 6 flags 0x200 src 116 117 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 46 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 47 op 8 flags 0x400 src 118 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 48 op 10 flags 0x100 src 1 119 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 49 op 6 flags 0x200 src 120 121 122 123 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 50 op 68 flags 0x0 src 124 12 13 125 126 -1 -1 -1 -1 -1 dst 4 124 -1 -1
+O 51 op 69 flags 0x0 src 16 17 48 127 128 57 -1 -1 -1 -1 dst 21 22 58 59
+O 52 op 48 flags 0x0 src 21 22 25 60 59 61 129 12 130 -1 dst 30 129 -1 -1
+O 53 op 70 flags 0x0 src 31 131 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 54 op 8 flags 0x0 src 132 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 55 op 10 flags 0x100 src 1 133 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 56 op 6 flags 0x200 src 134 135 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 57 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 58 op 8 flags 0x400 src 136 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 59 op 10 flags 0x100 src 44 137 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 60 op 6 flags 0x200 src 138 139 140 141 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 61 op 68 flags 0x0 src 142 12 13 143 144 -1 -1 -1 -1 -1 dst 4 142 -1 -1
+O 62 op 69 flags 0x0 src 16 17 48 145 146 57 -1 -1 -1 -1 dst 21 22 58 59
+O 63 op 48 flags 0x0 src 21 22 25 60 59 61 147 12 148 -1 dst 30 147 -1 -1
+O 64 op 70 flags 0x0 src 31 149 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 65 op 8 flags 0x0 src 150 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 66 op 10 flags 0x100 src 44 151 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 67 op 6 flags 0x200 src 152 153 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 68 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 69 op 8 flags 0x400 src 154 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 70 op 10 flags 0x100 src 1 155 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 71 op 6 flags 0x200 src 156 157 158 159 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 72 op 68 flags 0x0 src 160 12 13 161 162 -1 -1 -1 -1 -1 dst 4 160 -1 -1
+O 73 op 69 flags 0x0 src 16 17 48 163 164 57 -1 -1 -1 -1 dst 21 22 58 59
+O 74 op 48 flags 0x0 src 21 22 25 60 59 61 165 12 166 -1 dst 30 165 -1 -1
+O 75 op 70 flags 0x0 src 31 167 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 76 op 8 flags 0x0 src 168 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 77 op 10 flags 0x100 src 1 169 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 78 op 6 flags 0x200 src 170 171 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 79 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 80 op 8 flags 0x400 src 172 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 81 op 10 flags 0x100 src 44 173 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 82 op 6 flags 0x200 src 174 175 176 1 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 83 op 71 flags 0x0 src 94 177 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 84 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 85 op 10 flags 0x100 src 98 179 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 86 op 28 flags 0x200 src 178 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 87 op 30 flags 0x100 src 180 102 181 -1 -1 -1 -1 -1 -1 -1 dst 181 -1 -1 -1
+O 88 op 30 flags 0x800 src 91 104 182 -1 -1 -1 -1 -1 -1 -1 dst 182 -1 -1 -1
+O 89 op 29 flags 0x0 src 106 183 184 109 -1 -1 -1 -1 -1 -1 dst 185 -1 -1 -1
+O 90 op 72 flags 0x0 src 186 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 91 op 8 flags 0x0 src 187 113 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 92 op 10 flags 0x100 src 1 188 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 93 op 6 flags 0x200 src 189 190 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 94 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 95 op 8 flags 0x400 src 191 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 96 op 10 flags 0x100 src 44 192 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 97 op 6 flags 0x200 src 193 194 195 196 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 98 op 68 flags 0x0 src 197 12 13 198 199 -1 -1 -1 -1 -1 dst 4 197 -1 -1
+O 99 op 69 flags 0x0 src 16 17 48 200 201 57 -1 -1 -1 -1 dst 21 22 58 59
+O 100 op 48 flags 0x0 src 21 22 25 60 59 61 202 12 203 -1 dst 30 202 -1 -1
+O 101 op 70 flags 0x0 src 31 204 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 102 op 8 flags 0x0 src 205 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 103 op 10 flags 0x100 src 44 206 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 104 op 6 flags 0x200 src 207 208 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 105 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 106 op 8 flags 0x400 src 209 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 107 op 10 flags 0x100 src 1 210 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 108 op 6 flags 0x200 src 211 212 213 214 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 109 op 68 flags 0x0 src 215 12 13 216 217 -1 -1 -1 -1 -1 dst 4 215 -1 -1
+O 110 op 69 flags 0x0 src 16 17 48 218 219 57 -1 -1 -1 -1 dst 21 22 58 59
+O 111 op 48 flags 0x0 src 21 22 25 60 59 61 220 12 221 -1 dst 30 220 -1 -1
+O 112 op 70 flags 0x0 src 31 222 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 113 op 8 flags 0x0 src 223 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 114 op 10 flags 0x100 src 1 224 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 115 op 6 flags 0x200 src 225 226 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 116 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 117 op 8 flags 0x400 src 227 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 118 op 10 flags 0x100 src 44 228 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 119 op 6 flags 0x200 src 229 230 231 232 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 120 op 68 flags 0x0 src 233 12 13 234 235 -1 -1 -1 -1 -1 dst 4 233 -1 -1
+O 121 op 69 flags 0x0 src 16 17 48 236 237 57 -1 -1 -1 -1 dst 21 22 58 59
+O 122 op 48 flags 0x0 src 21 22 25 60 59 61 238 12 239 -1 dst 30 238 -1 -1
+O 123 op 70 flags 0x0 src 31 240 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 124 op 8 flags 0x0 src 241 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 125 op 10 flags 0x100 src 44 242 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 126 op 6 flags 0x200 src 243 244 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 127 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 128 op 8 flags 0x400 src 245 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 129 op 10 flags 0x100 src 1 246 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 130 op 6 flags 0x200 src 247 248 249 44 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 131 op 71 flags 0x0 src 94 250 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 132 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 133 op 10 flags 0x100 src 98 251 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 134 op 28 flags 0x200 src 99 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 135 op 30 flags 0x100 src 101 102 252 -1 -1 -1 -1 -1 -1 -1 dst 252 -1 -1 -1
+O 136 op 30 flags 0x800 src 91 104 253 -1 -1 -1 -1 -1 -1 -1 dst 253 -1 -1 -1
+O 137 op 29 flags 0x0 src 106 254 255 109 -1 -1 -1 -1 -1 -1 dst 110 -1 -1 -1
+O 138 op 72 flags 0x0 src 111 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 139 op 8 flags 0x0 src 256 113 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 140 op 10 flags 0x100 src 44 257 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 141 op 6 flags 0x200 src 258 259 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 142 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 143 op 8 flags 0x400 src 260 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 144 op 10 flags 0x100 src 1 261 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 145 op 6 flags 0x200 src 262 263 264 265 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 146 op 68 flags 0x0 src 266 12 13 267 268 -1 -1 -1 -1 -1 dst 4 266 -1 -1
+O 147 op 69 flags 0x0 src 16 17 48 269 270 57 -1 -1 -1 -1 dst 21 22 58 59
+O 148 op 48 flags 0x0 src 21 22 25 60 59 61 271 12 272 -1 dst 30 271 -1 -1
+O 149 op 70 flags 0x0 src 31 273 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 150 op 8 flags 0x0 src 274 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 151 op 10 flags 0x100 src 1 275 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 152 op 6 flags 0x200 src 276 277 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 153 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 154 op 8 flags 0x400 src 278 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 155 op 10 flags 0x100 src 44 279 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 156 op 6 flags 0x200 src 280 281 282 283 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 157 op 68 flags 0x0 src 284 12 13 285 286 -1 -1 -1 -1 -1 dst 4 284 -1 -1
+O 158 op 69 flags 0x0 src 16 17 48 287 288 57 -1 -1 -1 -1 dst 21 22 58 59
+O 159 op 48 flags 0x0 src 21 22 25 60 59 61 289 12 290 -1 dst 30 289 -1 -1
+O 160 op 70 flags 0x0 src 31 291 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 161 op 8 flags 0x0 src 292 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 162 op 10 flags 0x100 src 44 293 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 163 op 6 flags 0x200 src 294 295 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 164 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 165 op 8 flags 0x400 src 296 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 166 op 10 flags 0x100 src 1 297 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 167 op 6 flags 0x200 src 298 299 300 301 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 168 op 68 flags 0x0 src 302 12 13 303 304 -1 -1 -1 -1 -1 dst 4 302 -1 -1
+O 169 op 69 flags 0x0 src 16 17 48 305 306 57 -1 -1 -1 -1 dst 21 22 58 59
+O 170 op 48 flags 0x0 src 21 22 25 60 59 61 307 12 308 -1 dst 30 307 -1 -1
+O 171 op 70 flags 0x0 src 31 309 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 172 op 8 flags 0x0 src 310 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 173 op 10 flags 0x100 src 1 311 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 174 op 6 flags 0x200 src 312 313 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 175 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 176 op 8 flags 0x400 src 314 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 177 op 10 flags 0x100 src 44 315 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 178 op 6 flags 0x200 src 316 317 318 1 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 179 op 71 flags 0x0 src 94 319 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 180 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 181 op 10 flags 0x100 src 98 320 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 182 op 28 flags 0x200 src 178 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 183 op 30 flags 0x100 src 180 102 321 -1 -1 -1 -1 -1 -1 -1 dst 321 -1 -1 -1
+O 184 op 30 flags 0x800 src 91 104 322 -1 -1 -1 -1 -1 -1 -1 dst 322 -1 -1 -1
+O 185 op 29 flags 0x0 src 106 323 324 109 -1 -1 -1 -1 -1 -1 dst 185 -1 -1 -1
+O 186 op 72 flags 0x0 src 186 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 187 op 8 flags 0x0 src 325 113 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 188 op 10 flags 0x100 src 1 326 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 189 op 6 flags 0x200 src 327 328 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 190 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 191 op 8 flags 0x400 src 329 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 192 op 10 flags 0x100 src 44 330 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 193 op 6 flags 0x200 src 331 332 333 334 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 194 op 68 flags 0x0 src 335 12 13 336 337 -1 -1 -1 -1 -1 dst 4 335 -1 -1
+O 195 op 69 flags 0x0 src 16 17 48 338 339 57 -1 -1 -1 -1 dst 21 22 58 59
+O 196 op 48 flags 0x0 src 21 22 25 60 59 61 340 12 341 -1 dst 30 340 -1 -1
+O 197 op 70 flags 0x0 src 31 342 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 198 op 8 flags 0x0 src 343 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 199 op 10 flags 0x100 src 44 344 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 200 op 6 flags 0x200 src 345 346 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 201 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 202 op 8 flags 0x400 src 347 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 203 op 10 flags 0x100 src 1 348 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 204 op 6 flags 0x200 src 349 350 351 352 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 205 op 68 flags 0x0 src 353 12 13 354 355 -1 -1 -1 -1 -1 dst 4 353 -1 -1
+O 206 op 69 flags 0x0 src 16 17 48 356 357 57 -1 -1 -1 -1 dst 21 22 58 59
+O 207 op 48 flags 0x0 src 21 22 25 60 59 61 358 12 359 -1 dst 30 358 -1 -1
+O 208 op 70 flags 0x0 src 31 360 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 209 op 8 flags 0x0 src 361 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 210 op 10 flags 0x100 src 1 362 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 211 op 6 flags 0x200 src 363 364 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 212 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 213 op 8 flags 0x400 src 365 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 214 op 10 flags 0x100 src 44 366 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 215 op 6 flags 0x200 src 367 368 369 370 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 216 op 68 flags 0x0 src 371 12 13 372 373 -1 -1 -1 -1 -1 dst 4 371 -1 -1
+O 217 op 69 flags 0x0 src 16 17 48 374 375 57 -1 -1 -1 -1 dst 21 22 58 59
+O 218 op 48 flags 0x0 src 21 22 25 60 59 61 376 12 377 -1 dst 30 376 -1 -1
+O 219 op 70 flags 0x0 src 31 378 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 220 op 8 flags 0x0 src 379 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 221 op 10 flags 0x100 src 44 380 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 222 op 6 flags 0x200 src 381 382 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 223 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 224 op 8 flags 0x400 src 383 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 225 op 10 flags 0x100 src 1 384 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 226 op 6 flags 0x200 src 385 386 387 44 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 227 op 71 flags 0x0 src 94 388 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 228 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 229 op 10 flags 0x100 src 98 389 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 230 op 28 flags 0x200 src 99 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 231 op 30 flags 0x100 src 101 102 390 -1 -1 -1 -1 -1 -1 -1 dst 390 -1 -1 -1
+O 232 op 30 flags 0x800 src 91 104 391 -1 -1 -1 -1 -1 -1 -1 dst 391 -1 -1 -1
+O 233 op 29 flags 0x0 src 106 392 393 109 -1 -1 -1 -1 -1 -1 dst 110 -1 -1 -1
+O 234 op 72 flags 0x0 src 111 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 235 op 8 flags 0x0 src 394 113 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 236 op 10 flags 0x100 src 44 395 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 237 op 6 flags 0x200 src 396 397 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 238 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 239 op 8 flags 0x400 src 398 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 240 op 10 flags 0x100 src 1 399 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 241 op 6 flags 0x200 src 400 401 402 403 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 242 op 68 flags 0x0 src 404 12 13 405 406 -1 -1 -1 -1 -1 dst 4 404 -1 -1
+O 243 op 69 flags 0x0 src 16 17 48 407 408 57 -1 -1 -1 -1 dst 21 22 58 59
+O 244 op 48 flags 0x0 src 21 22 25 60 59 61 409 12 410 -1 dst 30 409 -1 -1
+O 245 op 70 flags 0x0 src 31 411 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 246 op 8 flags 0x0 src 412 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 247 op 10 flags 0x100 src 1 413 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 248 op 6 flags 0x200 src 414 415 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 249 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 250 op 8 flags 0x400 src 416 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 251 op 10 flags 0x100 src 44 417 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 252 op 6 flags 0x200 src 418 419 420 421 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 253 op 68 flags 0x0 src 422 12 13 423 424 -1 -1 -1 -1 -1 dst 4 422 -1 -1
+O 254 op 69 flags 0x0 src 16 17 48 425 426 57 -1 -1 -1 -1 dst 21 22 58 59
+O 255 op 48 flags 0x0 src 21 22 25 60 59 61 427 12 428 -1 dst 30 427 -1 -1
+O 256 op 70 flags 0x0 src 31 429 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 257 op 8 flags 0x0 src 430 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 258 op 10 flags 0x100 src 44 431 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 259 op 6 flags 0x200 src 432 433 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 260 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 261 op 8 flags 0x400 src 434 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 262 op 10 flags 0x100 src 1 435 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 263 op 6 flags 0x200 src 436 437 438 439 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 264 op 68 flags 0x0 src 440 12 13 441 442 -1 -1 -1 -1 -1 dst 4 440 -1 -1
+O 265 op 69 flags 0x0 src 16 17 48 443 444 57 -1 -1 -1 -1 dst 21 22 58 59
+O 266 op 48 flags 0x0 src 21 22 25 60 59 61 445 12 446 -1 dst 30 445 -1 -1
+O 267 op 70 flags 0x0 src 31 447 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 268 op 8 flags 0x0 src 448 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 269 op 10 flags 0x100 src 1 449 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 270 op 6 flags 0x200 src 450 451 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 271 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 272 op 8 flags 0x400 src 452 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 273 op 10 flags 0x100 src 44 453 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 274 op 6 flags 0x200 src 454 455 456 1 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 275 op 71 flags 0x0 src 94 457 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 276 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 277 op 10 flags 0x100 src 98 458 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 278 op 28 flags 0x200 src 178 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 279 op 30 flags 0x100 src 180 102 459 -1 -1 -1 -1 -1 -1 -1 dst 459 -1 -1 -1
+O 280 op 30 flags 0x800 src 91 104 460 -1 -1 -1 -1 -1 -1 -1 dst 460 -1 -1 -1
+O 281 op 29 flags 0x0 src 106 461 462 109 -1 -1 -1 -1 -1 -1 dst 185 -1 -1 -1
+O 282 op 72 flags 0x0 src 186 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 283 op 8 flags 0x0 src 463 113 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 284 op 10 flags 0x100 src 1 464 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 285 op 6 flags 0x200 src 465 466 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 286 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 287 op 8 flags 0x400 src 467 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 288 op 10 flags 0x100 src 44 468 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 289 op 6 flags 0x200 src 469 470 471 472 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 290 op 68 flags 0x0 src 473 12 13 474 475 -1 -1 -1 -1 -1 dst 4 473 -1 -1
+O 291 op 69 flags 0x0 src 16 17 48 476 477 57 -1 -1 -1 -1 dst 21 22 58 59
+O 292 op 48 flags 0x0 src 21 22 25 60 59 61 478 12 479 -1 dst 30 478 -1 -1
+O 293 op 70 flags 0x0 src 31 480 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 294 op 8 flags 0x0 src 481 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 295 op 10 flags 0x100 src 44 482 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 296 op 6 flags 0x200 src 483 484 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 297 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 298 op 8 flags 0x400 src 485 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 299 op 10 flags 0x100 src 1 486 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 300 op 6 flags 0x200 src 487 488 489 490 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 301 op 68 flags 0x0 src 491 12 13 492 493 -1 -1 -1 -1 -1 dst 4 491 -1 -1
+O 302 op 69 flags 0x0 src 16 17 48 494 495 57 -1 -1 -1 -1 dst 21 22 58 59
+O 303 op 48 flags 0x0 src 21 22 25 60 59 61 496 12 497 -1 dst 30 496 -1 -1
+O 304 op 70 flags 0x0 src 31 498 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 305 op 8 flags 0x0 src 499 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 306 op 10 flags 0x100 src 1 500 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 307 op 6 flags 0x200 src 501 502 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 308 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 309 op 8 flags 0x400 src 503 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 310 op 10 flags 0x100 src 44 504 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 311 op 6 flags 0x200 src 505 506 507 508 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 312 op 68 flags 0x0 src 509 12 13 510 511 -1 -1 -1 -1 -1 dst 4 509 -1 -1
+O 313 op 69 flags 0x0 src 16 17 48 512 513 57 -1 -1 -1 -1 dst 21 22 58 59
+O 314 op 48 flags 0x0 src 21 22 25 60 59 61 514 12 515 -1 dst 30 514 -1 -1
+O 315 op 70 flags 0x0 src 31 516 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 316 op 8 flags 0x0 src 517 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 317 op 10 flags 0x100 src 44 518 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 318 op 6 flags 0x200 src 519 520 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 319 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 320 op 8 flags 0x400 src 521 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 321 op 10 flags 0x100 src 1 522 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 322 op 6 flags 0x200 src 523 524 525 44 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 323 op 71 flags 0x0 src 94 526 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 324 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 325 op 10 flags 0x100 src 98 527 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 326 op 28 flags 0x200 src 99 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 99 -1 -1 -1
+O 327 op 30 flags 0x100 src 101 102 528 -1 -1 -1 -1 -1 -1 -1 dst 528 -1 -1 -1
+O 328 op 30 flags 0x800 src 91 104 529 -1 -1 -1 -1 -1 -1 -1 dst 529 -1 -1 -1
+O 329 op 29 flags 0x0 src 106 530 531 109 -1 -1 -1 -1 -1 -1 dst 110 -1 -1 -1
+O 330 op 72 flags 0x0 src 111 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 331 op 8 flags 0x0 src 532 113 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 332 op 10 flags 0x100 src 44 533 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 333 op 6 flags 0x200 src 534 535 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 334 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 335 op 8 flags 0x400 src 536 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 336 op 10 flags 0x100 src 1 537 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 337 op 6 flags 0x200 src 538 539 540 541 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 338 op 68 flags 0x0 src 542 12 13 543 544 -1 -1 -1 -1 -1 dst 4 542 -1 -1
+O 339 op 69 flags 0x0 src 16 17 48 545 546 57 -1 -1 -1 -1 dst 21 22 58 59
+O 340 op 48 flags 0x0 src 21 22 25 60 59 61 547 12 548 -1 dst 30 547 -1 -1
+O 341 op 70 flags 0x0 src 31 549 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 342 op 8 flags 0x0 src 550 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 343 op 10 flags 0x100 src 1 551 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 344 op 6 flags 0x200 src 552 553 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 345 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 346 op 8 flags 0x400 src 554 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 347 op 10 flags 0x100 src 44 555 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 348 op 6 flags 0x200 src 556 557 558 559 1 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 349 op 68 flags 0x0 src 560 12 13 561 562 -1 -1 -1 -1 -1 dst 4 560 -1 -1
+O 350 op 69 flags 0x0 src 16 17 48 563 564 57 -1 -1 -1 -1 dst 21 22 58 59
+O 351 op 48 flags 0x0 src 21 22 25 60 59 61 565 12 566 -1 dst 30 565 -1 -1
+O 352 op 70 flags 0x0 src 31 567 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 353 op 8 flags 0x0 src 568 36 44 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 354 op 10 flags 0x100 src 44 569 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 355 op 6 flags 0x200 src 570 571 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 356 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 357 op 8 flags 0x400 src 572 42 44 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 358 op 10 flags 0x100 src 1 573 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 359 op 6 flags 0x200 src 574 575 576 577 44 -1 -1 -1 -1 -1 dst 4 48 50 10
+O 360 op 68 flags 0x0 src 578 12 13 579 580 -1 -1 -1 -1 -1 dst 4 578 -1 -1
+O 361 op 69 flags 0x0 src 16 17 48 581 582 57 -1 -1 -1 -1 dst 21 22 58 59
+O 362 op 48 flags 0x0 src 21 22 25 60 59 61 583 12 584 -1 dst 30 583 -1 -1
+O 363 op 70 flags 0x0 src 31 585 33 -1 -1 -1 -1 -1 -1 -1 dst 34 -1 -1 -1
+O 364 op 8 flags 0x0 src 586 36 1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 365 op 10 flags 0x100 src 1 587 -1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 366 op 6 flags 0x200 src 588 589 44 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 367 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 368 op 8 flags 0x400 src 590 42 1 -1 -1 -1 -1 -1 -1 -1 dst 44 -1 -1 -1
+O 369 op 10 flags 0x100 src 44 591 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 370 op 6 flags 0x200 src 592 593 594 1 -1 -1 -1 -1 -1 -1 dst 4 91 93 -1
+O 371 op 71 flags 0x0 src 94 595 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 372 op 28 flags 0x0 src 96 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 96 -1 -1 -1
+O 373 op 10 flags 0x100 src 98 596 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 374 op 28 flags 0x200 src 178 97 -1 -1 -1 -1 -1 -1 -1 -1 dst 178 -1 -1 -1
+O 375 op 30 flags 0x100 src 180 102 597 -1 -1 -1 -1 -1 -1 -1 dst 597 -1 -1 -1
+O 376 op 30 flags 0x800 src 91 104 598 -1 -1 -1 -1 -1 -1 -1 dst 598 -1 -1 -1
+O 377 op 29 flags 0x0 src 106 599 600 109 -1 -1 -1 -1 -1 -1 dst 185 -1 -1 -1
+O 378 op 72 flags 0x0 src 186 112 -1 -1 -1 -1 -1 -1 -1 -1 dst 113 -1 -1 -1
+O 379 op 4 flags 0x0 src 601 113 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 380 op 31 flags 0x0 src 1 602 -1 -1 -1 -1 -1 -1 -1 -1 dst 603 -1 -1 -1
+O 381 op 31 flags 0x0 src 44 602 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 382 op 1 flags 0x0 src 603 1 -1 -1 -1 -1 -1 -1 -1 -1 dst 603 -1 -1 -1
+O 383 op 10 flags 0x100 src 603 604 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 384 op 6 flags 0x200 src 605 606 1 -1 -1 -1 -1 -1 -1 -1 dst 39 41 -1 -1
+O 385 op 22 flags 0x100 src 39 41 -1 -1 -1 -1 -1 -1 -1 -1 dst 42 -1 -1 -1
+O 386 op 8 flags 0x400 src 607 42 603 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 387 op 10 flags 0x0 src 1 608 -1 -1 -1 -1 -1 -1 -1 -1 dst 1 -1 -1 -1
+O 388 op 4 flags 0x0 src 609 1 -1 -1 -1 -1 -1 -1 -1 -1 dst 610 -1 -1 -1

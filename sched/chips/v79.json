@@ -1,0 +1,21 @@
+{
+ "chip": "v79",
+ "phone": "Galaxy S25+ (SM8750)",
+ "hvx_contexts": 6,
+ "hmx_units": 1,
+ "hw_threads": 6,
+ "agent": "hvx",
+ "vtcm_bytes": 8388608,
+ "dram_gbps": 74.95,
+ "descriptor_latency_ns": 305,
+ "pwr_mask": "0x0b",
+ "calibration": "sched/calib/v79",
+ "format": "chip-config/1",
+ "doc": "the scheduler input that describes the chip; the bound rate (sched/tools/bound.py) and the transforms that need an HVX agent read it",
+ "hazards": {
+  "stale_udma_after_hvx_store": {
+   "present": false,
+   "doc": "v79 (S25+): not observed (q4 0/120, q35 0/229, q2 0/123, l1 0/203, l3 0/94 accuracy runs, microtests 0 events); step.l2all is exact on v79 and allowed, not required"
+  }
+ }
+}

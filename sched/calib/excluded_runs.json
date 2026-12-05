@@ -1,0 +1,10 @@
+{
+ "_doc": "runs excluded from calibration and timing comparisons, with the reason; calibrate.py and the OB analysis scripts read this file",
+ "obJ79_d1b_r1": "QB session s25_clk2 ran inside the open obJ79 job (07:08:30-07:13:00, + thermal settling to 07:16): MDDECT op stamps not used",
+ "obJ79_d3b_r1": "same (07:13:58, inside the settling window)",
+ "obJ79_l1b_r1": "same window (ledger: bytes are kept, timing not used)",
+ "obJ79_t1b_r1": "same window (trace: structure only)",
+ "obJ79_lp1b_r1": "same window (ledger: bytes kept)",
+ "obJ79_l3b_r1": "same window (ledger: bytes kept)",
+ "obJ79_t3b_r1": "same window (trace: structure only)"
+}

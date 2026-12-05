@@ -1,0 +1,73 @@
+[
+ {
+  "cfg": "06_256",
+  "bound_ms": 5.699,
+  "plan_ms": 6.928,
+  "plan_pct": 82.3,
+  "plan_pct_biascal": 85.9,
+  "plan_keys": 0,
+  "hand_ms": 7.633,
+  "hand_pct": 74.7,
+  "hand_notes": []
+ },
+ {
+  "cfg": "06_1024",
+  "bound_ms": 7.075,
+  "plan_ms": 8.676,
+  "plan_pct": 81.5,
+  "plan_pct_biascal": 85.1,
+  "plan_keys": 0,
+  "hand_ms": 9.291,
+  "hand_pct": 76.1,
+  "hand_notes": []
+ },
+ {
+  "cfg": "17_256",
+  "bound_ms": 15.582,
+  "plan_ms": 16.795,
+  "plan_pct": 92.8,
+  "plan_pct_biascal": 96.9,
+  "plan_keys": 0,
+  "hand_ms": 17.275,
+  "hand_pct": 90.2,
+  "hand_notes": []
+ },
+ {
+  "cfg": "17_1024",
+  "bound_ms": 16.958,
+  "plan_ms": 18.349,
+  "plan_pct": 92.4,
+  "plan_pct_biascal": 96.5,
+  "plan_keys": 0,
+  "hand_ms": 19.203,
+  "hand_pct": 88.3,
+  "hand_notes": []
+ },
+ {
+  "cfg": "l1_256",
+  "bound_ms": 10.993,
+  "plan_ms": 14.076,
+  "plan_pct": 78.1,
+  "plan_pct_biascal": 81.5,
+  "plan_keys": 0,
+  "hand_ms": 13.095,
+  "hand_pct": 83.9,
+  "hand_notes": [
+   "ROPE: no q/k norm ops (no effect)"
+  ]
+ },
+ {
+  "cfg": "l1_1024",
+  "bound_ms": 11.386,
+  "plan_ms": 15.404,
+  "plan_pct": 73.9,
+  "plan_pct_biascal": 77.2,
+  "plan_keys": 0,
+  "hand_ms": 14.288,
+  "hand_pct": 79.7,
+  "hand_notes": [
+   "FABOS2 -> FABO (head_dim/GQA)",
+   "ROPE: no q/k norm ops (no effect)"
+  ]
+ }
+]

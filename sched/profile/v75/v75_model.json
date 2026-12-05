@@ -1,0 +1,108 @@
+{
+ "k_hvx": 1.1196,
+ "predicted": {
+  "dec_ms": 5.768,
+  "head_ms": 1.509,
+  "tpot_ms": 7.674
+ },
+ "measured": {
+  "dec_ms": 5.768,
+  "head_ms": 1.681,
+  "tpot_ms": 7.66
+ },
+ "holdout_head_err_pct": -10.2,
+ "env2plan_notes": [],
+ "assumed": [
+  "lm_head head/prep = qkv head/prep (same K, not traced)",
+  "no measurement for get_rows#1@last: 3 us"
+ ],
+ "sim_notes": [],
+ "bound_ms": 5.699,
+ "params": {
+  "bound_GBps": [
+   64.0,
+   "measured",
+   "px2 group 7, 4 runs median 64.0 (62.5-64.1), "
+  ],
+  "vtcm_MiB": [
+   8,
+   "measured",
+   "hwinfo; same as v79 (ring up to 5 MiB used by memdec)"
+  ],
+  "hvx_contexts": [
+   4,
+   "measured",
+   "hwinfo hvx 4 (v79: 6); op threads 3 + 1 DMA agent thread with the dedicated agent, FA 3 or 4"
+  ],
+  "b_agg(1)": [
+   64.0,
+   "measured",
+   "single chain, see bound"
+  ],
+  "b_agg(2), b_agg(3)": [
+   "66.0, 63.6 x 64.0/72.15",
+   "assumed",
+   "S25+ chain ratios; tomorrow: GGML_HEXAGON_DMABENCH=1 MDB8=1 MDMERGE=10 (chains 1/2/3)"
+  ],
+  "6-chain curve": [
+   "S25+ shape x 64.0/72.15",
+   "assumed",
+   "only chains <= 4 exist on v75 (3 op + agent)"
+  ],
+  "chunk map": [
+   "all slow (late_from 0)",
+   "measured",
+   "4 KiB-leaf everywhere in 3 of 3 memdec-map startup measurements"
+  ],
+  "page cost 2-D tile (s1)": [
+   "S25+ 11.1 ns x (21.3 % / 16.3 % single-chain loss slow vs fast)",
+   "assumed",
+   "ratio of the startup bench: v75 51.6/65.6, S25+ 57.6/68.8 GB/s"
+  ],
+  "page cost 576-B rows": [
+   "0.75 ns",
+   "assumed",
+   "v75 startup bench 2-D 576/576 fast 64.7 vs slow 63.9 GB/s (1.2 %); S25+ ratio 6.9 ns / 11 % scaled"
+  ],
+  "page cost 1-D": [
+   "1.8 ns",
+   "assumed",
+   "v75 startup bench 1-D fast 65.6 vs slow 63.6 GB/s (3.1 %); S25+ 3.05 ns / 5.3 % scaled"
+  ],
+  "compute scale k_hvx": [
+   "fitted",
+   "fitted",
+   "single multiplier on every compute time (GEMV tile / head / tail, fixed ops, FA per-block, op prep) so that the simulated T06S ctx 256 decoder window = measured 5.76 ms (s3_mdpoll: 5.786 / 5.763 / 5.755). Hold-out: lm_head window 1.65-1.69 ms, TPOT 7.66 ms"
+  ],
+  "compute split by class": [
+   "uniform",
+   "assumed",
+   "GEMV, FA and fixed ops all scale by the same k_hvx (the v75 profile s3_p1 could refine this; not done)"
+  ],
+  "DMA latency, issue cost, ramp, hook cost": [
+   "S25+ values",
+   "assumed",
+   "ramp_f0 0.65 / ramp_t 300 us, desc_lat 0.305 us etc. unchanged"
+  ],
+  "D_SPEC (TPOT - dec - head)": [
+   0.397,
+   "fitted",
+   "one run: measured 0.22 ms + 0.18 ms head-window shortfall of the simulator (head hold-out error -11 %); the head residual does not scale with the model (1.7B head is 2x the bytes): expect a TPOT bias up to ~0.2 ms optimistic on 1.7B"
+  ],
+  "D_HOST (no MDSPEC)": [
+   0.337,
+   "assumed",
+   "0.06 ms from one polling-off pair (spec off 8.90 vs on 8.96 ms); not measured with polling on"
+  ],
+  "DIRTYHI / TAIL_DEFER deltas": [
+   0.0,
+   "assumed",
+   "S25+ values dropped (tail knobs unmeasured on v75; already inside for the T06S reference)"
+  ],
+  "FA kernels, HMX FA": [
+   "S25+ cost sets",
+   "assumed",
+   "n_kv 1024 may use the HMX FA path in stock llama.cpp (v75 untested); plans use the HVX FA (MDFADEC)"
+  ]
+ }
+}

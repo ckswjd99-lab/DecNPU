@@ -1,0 +1,6 @@
+{
+ "_doc": "TAIL: measured TPOT changes (us, medians of 3 interleaved timing runs, 0.6B, sessions t4 / t5). DIRTYHI: -19 (n_kv 256) / -39 (n_kv 1024) -> a + b * n_kv fitted on the two points; DEFER (MDF2 0x18 on top of KEEPL2 + DIRTYHI): -16 / -18 -> mean.",
+ "DIRTYHI_A": -12.33,
+ "DIRTYHI_B": -0.02604,
+ "TAIL_DEFER": -17.0
+}

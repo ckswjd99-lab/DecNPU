@@ -1,0 +1,17 @@
+{
+ "chip": "v75",
+ "terms": {
+  "spec_hit": 1.0,
+  "arm_par_us": -21.0,
+  "logits_token_us": -120.0,
+  "bind_once_armed_us": -38.0
+ },
+ "source": {
+  "spec_hit": "speculation hides the measured host time per token (383.0 us); 1.0 = upper bound. Needs build (no Qwen armed step)",
+  "maps_rate": "not in the space on v75: no Nov-4 measurement on the OnePlus",
+  "fa6_scale": "not measured",
+  "arm_par_us": "armed-step serial time per token, PREDICTED from the code (step.arm_par / step.logits token / bind once for armed steps); applies to plans with step.varm only; replace by the measured value after the sd3 runs",
+  "logits_token_us": "MEASURED by (step.logits token, 0.8B: v75 -120 us, v79 -21 us; predicted -16); armed plans only",
+  "bind_once_armed_us": "armed-step serial time per token, PREDICTED from the code (step.arm_par / step.logits token / bind once for armed steps); applies to plans with step.varm only; replace by the measured value after the sd3 runs"
+ }
+}

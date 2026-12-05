@@ -1,0 +1,4390 @@
+{
+ "version": 1,
+ "variants": [
+  {
+   "id": "gemv.base",
+   "op": "gemv",
+   "plan": {
+    "gemv_kernel": "base"
+   },
+   "word": "",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "gemv.q4_0.base"
+  },
+  {
+   "id": "gemv.md4",
+   "op": "gemv",
+   "plan": {
+    "gemv_kernel": "md4",
+    "gemv_pair": false
+   },
+   "word": "GGML_HEXAGON_MDKERN=1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "gemv.q4_0.md4"
+  },
+  {
+   "id": "gemv.md4p",
+   "op": "gemv",
+   "plan": {
+    "gemv_kernel": "md4",
+    "gemv_pair": true
+   },
+   "word": "GGML_HEXAGON_MDKERN=2",
+   "needs": {
+    "layout": "split"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "off",
+   "cost_key": "gemv.q4_0.split.pair2",
+   "gate_note": "off: md_pf_plan_op rejects split+pair (no GEMV agent-streamed); md4 re-searched plans are within 0.1-0.6 % of the md4p predictions"
+  },
+  {
+   "id": "fa.base",
+   "op": "fa",
+   "plan": {
+    "fa": "base"
+   },
+   "word": "",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.base"
+  },
+  {
+   "id": "fa.g2",
+   "op": "fa",
+   "plan": {
+    "fa": "g2"
+   },
+   "word": "GGML_HEXAGON_MDFAG2=1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.g2"
+  },
+  {
+   "id": "fa.bo",
+   "op": "fa",
+   "plan": {
+    "fa": "bo",
+    "fa_body": "stock"
+   },
+   "word": "GGML_HEXAGON_MDFABO=1,GGML_HEXAGON_MDFAQK2=1",
+   "needs": {
+    "kv": "resident"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.bo"
+  },
+  {
+   "id": "fa.bo.x",
+   "op": "fa",
+   "plan": {
+    "fa": "bo",
+    "fa_body": "x"
+   },
+   "word": "GGML_HEXAGON_MDFABO=1,GGML_HEXAGON_MDFAQK2=1,GGML_HEXAGON_MDF2|=0xfe0000",
+   "needs": {
+    "kv": "resident"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.bo.x"
+  },
+  {
+   "id": "fa.bo2",
+   "op": "fa",
+   "plan": {
+    "fa": "bo2",
+    "fa_body": "stock"
+   },
+   "word": "GGML_HEXAGON_MDFABO=1,GGML_HEXAGON_MDFAQK2=1,GGML_HEXAGON_MDFABOS2=1",
+   "needs": {
+    "kv": "resident",
+    "head_dim": 128,
+    "gqa": 2
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.bo2"
+  },
+  {
+   "id": "fa.bo2.x",
+   "op": "fa",
+   "plan": {
+    "fa": "bo2",
+    "fa_body": "x"
+   },
+   "word": "GGML_HEXAGON_MDFABO=1,GGML_HEXAGON_MDFAQK2=1,GGML_HEXAGON_MDFABOS2=1,GGML_HEXAGON_MDF2|=0xfe0000",
+   "needs": {
+    "kv": "resident",
+    "head_dim": 128,
+    "gqa": 2
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.bo2.x"
+  },
+  {
+   "id": "fa.hmx",
+   "op": "fa",
+   "plan": {
+    "fa": "hmx"
+   },
+   "word": "",
+   "needs": {
+    "n_kv_min": 512
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa.hmx"
+  },
+  {
+   "id": "fixed.unfused",
+   "op": "fixed",
+   "plan": {
+    "fuse": []
+   },
+   "word": "",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.unfused"
+  },
+  {
+   "id": "fixed.fu2",
+   "op": "fixed",
+   "plan": {
+    "fuse": [
+     "norm",
+     "glu"
+    ]
+   },
+   "word": "GGML_HEXAGON_MDF_NORM=1,GGML_HEXAGON_MDF_GLU=1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.fu2"
+  },
+  {
+   "id": "fixed.att5",
+   "op": "fixed",
+   "plan": {
+    "fuse": [
+     "norm",
+     "glu",
+     "rope",
+     "sr",
+     "att"
+    ],
+    "attf_workers": 5
+   },
+   "word": "GGML_HEXAGON_MDF_NORM=1,GGML_HEXAGON_MDF_GLU=1,GGML_HEXAGON_MDF_ROPE=1,GGML_HEXAGON_MDF_SR=1,GGML_HEXAGON_MDF_ATT=1",
+   "needs": {
+    "op_threads": 5
+   },
+   "devices": [
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.att5"
+  },
+  {
+   "id": "fixed.att4",
+   "op": "fixed",
+   "plan": {
+    "fuse": [
+     "norm",
+     "glu",
+     "rope",
+     "sr",
+     "att"
+    ],
+    "attf_workers": 4
+   },
+   "word": "GGML_HEXAGON_MDF_NORM=1,GGML_HEXAGON_MDF_GLU=1,GGML_HEXAGON_MDF_ROPE=1,GGML_HEXAGON_MDF_SR=1,GGML_HEXAGON_MDF_ATT=1",
+   "needs": {
+    "op_threads": 4
+   },
+   "devices": [
+    "v75"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.att4"
+  },
+  {
+   "id": "threads.agentx",
+   "op": "threads",
+   "plan": {
+    "threads.agentx": true
+   },
+   "word": "GGML_HEXAGON_MDAGENTX=1",
+   "needs": {},
+   "devices": [
+    "v75"
+   ],
+   "gate": "proven",
+   "cost_key": "threads.agentx"
+  },
+  {
+   "id": "threads.fa5",
+   "op": "threads",
+   "plan": {
+    "threads.fa": "n-1"
+   },
+   "word": "GGML_HEXAGON_MDFA5=1",
+   "needs": {
+    "dedicated_agent": true
+   },
+   "devices": [
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "threads.fa5"
+  },
+  {
+   "id": "kvl.fa_qk.red_t.cv_q.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_t.cv_q.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_t.cv_q.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=t,cv=q,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.red_t.cv_q.il1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_t.cv_q.il1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_t.cv_q.il1",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=t,cv=q,il=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.red_t.cv_s.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_t.cv_s.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_t.cv_s.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=t,cv=s,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.red_t.cv_s.il1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_t.cv_s.il1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_t.cv_s.il1",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=t,cv=s,il=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.red_g.cv_q.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_g.cv_q.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_g.cv_q.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=g,cv=q,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.red_g.cv_s.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.red_g.cv_s.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.red_g.cv_s.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk",
+   "axes": "red=g,cv=s,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns1.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns1.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns1.pu2.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=1,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns1.pu2.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns1.pu2.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns1.pu2.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=1,pu=2,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns1.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns1.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns1.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=1,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns1.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns1.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns1.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=1,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns2.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns2.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns2.pu2.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=2,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns2.pu2.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns2.pu2.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns2.pu2.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=2,pu=2,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns2.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns2.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns2.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=2,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns2.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns2.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns2.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=2,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns4.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns4.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns4.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=4,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.ns4.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.ns4.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.ns4.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv",
+   "axes": "ns=4,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_t.cv_q.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_t.cv_q.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_t.cv_q.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=t,cv=q,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_t.cv_q.il1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_t.cv_q.il1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_t.cv_q.il1",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=t,cv=q,il=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_t.cv_s.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_t.cv_s.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_t.cv_s.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=t,cv=s,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_t.cv_s.il1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_t.cv_s.il1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_t.cv_s.il1",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=t,cv=s,il=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_g.cv_q.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_g.cv_q.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_g.cv_q.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=g,cv=q,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.red_g.cv_s.il0",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.red_g.cv_s.il0"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.red_g.cv_s.il0",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk64",
+   "axes": "red=g,cv=s,il=0",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns1.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns1.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns1.pu2.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=1,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns1.pu2.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns1.pu2.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns1.pu2.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=1,pu=2,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns1.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns1.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns1.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=1,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns1.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns1.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns1.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=1,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns2.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns2.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns2.pu2.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=2,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns2.pu2.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns2.pu2.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns2.pu2.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=2,pu=2,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns2.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns2.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns2.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=2,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns2.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns2.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns2.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=2,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns4.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns4.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns4.pu4.cv_q",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=4,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.ns4.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.ns4.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.ns4.pu4.cv_s",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv64",
+   "axes": "ns=4,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k1.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k1.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k1.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=1,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k1.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k1.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k1.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=1,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k2.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k2.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k2.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=2,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k2.and.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k2.and.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k2.and.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=2,dq=and,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k2.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k2.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k2.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=2,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k2.shr.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k2.shr.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k2.shr.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=2,dq=shr,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k4.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k4.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k4.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=4,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k4.and.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k4.and.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k4.and.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=4,dq=and,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k4.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k4.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k4.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=4,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a1.k4.shr.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a1.k4.shr.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a1.k4.shr.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=1,ku=4,dq=shr,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k2.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k2.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k2.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=2,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k2.and.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k2.and.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k2.and.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=2,dq=and,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k2.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k2.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k2.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=2,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k2.shr.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k2.shr.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k2.shr.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=2,dq=shr,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k4.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k4.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k4.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=4,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k4.and.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k4.and.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k4.and.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=4,dq=and,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k4.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k4.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k4.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=4,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a2.k4.shr.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a2.k4.shr.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a2.k4.shr.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=2,ku=4,dq=shr,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a4.k4.and.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a4.k4.and.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a4.k4.and.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=4,ku=4,dq=and,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a4.k4.and.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a4.k4.and.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a4.k4.and.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=4,ku=4,dq=and,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a4.k4.shr.u",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a4.k4.shr.u"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a4.k4.shr.u",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=4,ku=4,dq=shr,sc=u",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.a4.k4.shr.p",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.a4.k4.shr.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.a4.k4.shr.p",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "a=4,ku=4,dq=shr,sc=p",
+   "default": false,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a1.u2.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a1.u2.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a1.u2.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=1,un=2,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a1.u4.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a1.u4.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a1.u4.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=1,un=4,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a2.u2.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a2.u2.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a2.u2.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=2,un=2,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a2.u4.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a2.u4.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a2.u4.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=2,un=4,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a4.u2.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a4.u2.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a4.u2.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=4,un=2,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.a4.u4.2c",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.a4.u4.2c"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.a4.u4.2c",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.norm",
+   "axes": "a=4,un=4,p2=2c",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.swiglu.u1",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.swiglu": "fixed.swiglu.u1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=swiglu=fixed.swiglu.u1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.glu",
+   "axes": "un=1",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.swiglu.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.swiglu": "fixed.swiglu.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=swiglu=fixed.swiglu.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.glu",
+   "axes": "un=2",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.swiglu.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.swiglu": "fixed.swiglu.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=swiglu=fixed.swiglu.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.glu",
+   "axes": "un=4",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.add.u1",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.add": "fixed.add.u1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=add=fixed.add.u1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.add",
+   "axes": "un=1",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.add.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.add": "fixed.add.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=add=fixed.add.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.add",
+   "axes": "un=2",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.add.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.add": "fixed.add.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=add=fixed.add.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.add",
+   "axes": "un=4",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.add.u8",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.add": "fixed.add.u8"
+   },
+   "word": "GGML_HEXAGON_MDKVL=add=fixed.add.u8",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fixed.add",
+   "axes": "un=8",
+   "default": false,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk": "fa_qk.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk=fa_qk.default",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_qk",
+   "axes": "stock-exact (md_qkx_block*_z, MDF2 FAQKX)",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv": "fa_pv.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv=fa_pv.default",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 128
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_pv",
+   "axes": "stock-exact (md_pvx*, MDF2 FAPVX)",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk64.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk64": "fa_qk64.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk64=fa_qk64.default",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_qk64",
+   "axes": "stock-exact DK 64 (md_qkx64_block*, z form)",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv64.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv64": "fa_pv64.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv64=fa_pv64.default",
+   "needs": {
+    "kernels.fa": [
+     "bo",
+     "bo2"
+    ],
+    "head_dim": 64
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_pv64",
+   "axes": "stock-exact DV 64 (md_pvx64_*)",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.default",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.default",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "gemv.q4_0.split",
+   "axes": "md4_vec_dot_q4_0_1t_s2 / md4_vec_dot_q4_0_2t_s2 (MDKERN=1/2)",
+   "default": true,
+   "shapes": "r=1,2",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.rms.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsnorm": "fixed.rms.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsnorm=fixed.rms.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.norm",
+   "axes": "stock hvx_fast_rms_norm_mul_f32",
+   "default": true,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.swiglu.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.swiglu": "fixed.swiglu.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=swiglu=fixed.swiglu.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.glu",
+   "axes": "stock sigmoid + mul_mul",
+   "default": true,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fixed.add.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.add": "fixed.add.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=add=fixed.add.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fixed.add",
+   "axes": "stock f32 add",
+   "default": true,
+   "shapes": "",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_qk256",
+   "axes": "x256 body (md-qkx.c qkx256_one per head) = fa_qk256.cv_z.hm_b.g1",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.default",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "fa_pv256",
+   "axes": "md_pvx* on both 128-dim halves",
+   "default": true,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.default",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "gdn.head",
+   "axes": "gdn_step_scalar_rows_f32 (gated-delta-net-ops.c, S_v 128)",
+   "default": true,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.default",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "conv.step",
+   "axes": "md_ssm_conv_decode_4 (md-gdn-ops.c, gathers form)",
+   "default": true,
+   "shapes": "n_ch%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.silu.default",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.silu": "silu.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=silu=silu.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "conv.silu",
+   "axes": "md_silu4_f32 (md-gdn-ops.c)",
+   "default": true,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "row.rownorm",
+   "axes": "hvx_fast_rms_norm_f32 + hvx_mul_f32_aaa (md_rownorm_thread)",
+   "default": true,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "row.rmsso",
+   "axes": "hvx_fast_rms_norm_f32 + hvx_scale_offset_f32_aa (md_gdnprep_thread rows)",
+   "default": true,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "row.gnorm",
+   "axes": "hvx_fast_rms_norm_mul_f32, sigmoid, mul, mul (md_gnorm_thread)",
+   "default": true,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gatemul.default",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gatemul": "gatemul.default"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gatemul=gatemul.default",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "proven",
+   "cost_key": "row.gatemul",
+   "axes": "hvx_sigmoid_f32_aa + hvx_mul_f32_aaa (md_gatemul_thread)",
+   "default": true,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_z.hm_b.g1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_z.hm_b.g1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_z.hm_b.g1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=z,hm=b,gu=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_z.hm_b.g2",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_z.hm_b.g2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_z.hm_b.g2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=z,hm=b,gu=2",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_z.hm_l.g1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_z.hm_l.g1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_z.hm_l.g1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=z,hm=l,gu=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_z.hm_l.g2",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_z.hm_l.g2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_z.hm_l.g2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=z,hm=l,gu=2",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_q.hm_b.g1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_q.hm_b.g1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_q.hm_b.g1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=q,hm=b,gu=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_q.hm_b.g2",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_q.hm_b.g2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_q.hm_b.g2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=q,hm=b,gu=2",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_q.hm_l.g1",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_q.hm_l.g1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_q.hm_l.g1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=q,hm=l,gu=1",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_qk256.cv_q.hm_l.g2",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_qk256": "fa_qk256.cv_q.hm_l.g2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_qk256=fa_qk256.cv_q.hm_l.g2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_qk256",
+   "axes": "cv=q,hm=l,gu=2",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp1.ns1.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp1.ns1.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp1.ns1.pu2.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=1,ns=1,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp1.ns1.pu2.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp1.ns1.pu2.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp1.ns1.pu2.cv_s",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=1,ns=1,pu=2,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp1.ns2.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp1.ns2.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp1.ns2.pu2.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=1,ns=2,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp1.ns1.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp1.ns1.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp1.ns1.pu4.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=1,ns=1,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp2.ns1.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp2.ns1.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp2.ns1.pu2.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=2,ns=1,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp2.ns1.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp2.ns1.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp2.ns1.pu4.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=2,ns=1,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp2.ns2.pu2.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp2.ns2.pu2.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp2.ns2.pu2.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=2,ns=2,pu=2,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp2.ns2.pu4.cv_q",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp2.ns2.pu4.cv_q"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp2.ns2.pu4.cv_q",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=2,ns=2,pu=4,cv=q",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.fa_pv256.hp2.ns1.pu4.cv_s",
+   "op": "fa",
+   "plan": {
+    "kernels.kvl.fa_pv256": "fa_pv256.hp2.ns1.pu4.cv_s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=fa_pv256=fa_pv256.hp2.ns1.pu4.cv_s",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "fa_pv256",
+   "axes": "hp=2,ns=1,pu=4,cv=s",
+   "default": false,
+   "shapes": "nh=1,2,4",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.p.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.p.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.p.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=p,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.p.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.p.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.p.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=p,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.p.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.p.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.p.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=p,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.p.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.p.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.p.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=p,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.f.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.f.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.f.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=f,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.f.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.f.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.f.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=f,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.f.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.f.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.f.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=f,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p1.f.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p1.f.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p1.f.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=1,cv=f,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.p.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.p.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.p.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=p,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.p.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.p.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.p.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=p,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.p.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.p.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.p.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=p,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.p.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.p.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.p.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=p,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.f.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.f.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.f.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=f,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.f.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.f.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.f.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=f,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.f.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.f.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.f.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=f,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r4.p2.f.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r4.p2.f.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r4.p2.f.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=4,P=2,cv=f,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.p.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.p.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.p.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=p,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.p.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.p.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.p.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=p,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.p.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.p.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.p.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=p,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.p.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.p.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.p.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=p,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.f.u.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.f.u.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.f.u.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=f,al=u,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.f.u.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.f.u.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.f.u.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=f,al=u,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.f.a.m",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.f.a.m"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.f.a.m",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=f,al=a,db=m",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gdn.r8.p2.f.a.x",
+   "op": "gdn",
+   "plan": {
+    "kernels.kvl.gdn": "gdn.r8.p2.f.a.x"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gdn=gdn.r8.p2.f.a.x",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gdn.head",
+   "axes": "R=8,P=2,cv=f,al=a,db=x",
+   "default": false,
+   "shapes": "nr%8==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b1.p",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b1.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b1.p",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=1,so=p",
+   "default": false,
+   "shapes": "n_ch%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b1.s",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b1.s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b1.s",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=1,so=s",
+   "default": false,
+   "shapes": "n_ch%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b2.p",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b2.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b2.p",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=2,so=p",
+   "default": false,
+   "shapes": "n_ch%64==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b2.s",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b2.s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b2.s",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=2,so=s",
+   "default": false,
+   "shapes": "n_ch%64==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b4.p",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b4.p"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b4.p",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=4,so=p",
+   "default": false,
+   "shapes": "n_ch%128==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.conv4.b4.s",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.conv": "conv4.b4.s"
+   },
+   "word": "GGML_HEXAGON_MDKVL=conv=conv4.b4.s",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.step",
+   "axes": "bpi=4,so=s",
+   "default": false,
+   "shapes": "n_ch%128==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.silu.w1",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.silu": "silu.w1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=silu=silu.w1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.silu",
+   "axes": "w=1",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.silu.w2",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.silu": "silu.w2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=silu=silu.w2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.silu",
+   "axes": "w=2",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.silu.w4",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.silu": "silu.w4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=silu=silu.w4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.silu",
+   "axes": "w=4",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.silu.w8",
+   "op": "conv",
+   "plan": {
+    "kernels.kvl.silu": "silu.w8"
+   },
+   "word": "GGML_HEXAGON_MDKVL=silu=silu.w8",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "conv.silu",
+   "axes": "w=8",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a1.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a1.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a1.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=1,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a1.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a1.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a1.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=1,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a2.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a2.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a2.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=2,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a2.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a2.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a2.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=2,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a4.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a4.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a4.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=4,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rownorm.a4.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rownorm": "rownorm.a4.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rownorm=rownorm.a4.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rownorm",
+   "axes": "a=4,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a1.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a1.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a1.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=1,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a1.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a1.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a1.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=1,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a2.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a2.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a2.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=2,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a2.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a2.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a2.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=2,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a4.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a4.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a4.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=4,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.rmsso.a4.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.rmsso": "rmsso.a4.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=rmsso=rmsso.a4.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.rmsso",
+   "axes": "a=4,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a1.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a1.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a1.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=1,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a1.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a1.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a1.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=1,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a2.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a2.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a2.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=2,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a2.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a2.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a2.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=2,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a4.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a4.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a4.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=4,un=2",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gnorm.a4.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gnorm": "gnorm.a4.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gnorm=gnorm.a4.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gnorm",
+   "axes": "a=4,un=4",
+   "default": false,
+   "shapes": "n%32==0,n<=512",
+   "wired": true,
+   "bitwise_default": {
+    "v75": false,
+    "v79": false
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gatemul.u1",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gatemul": "gatemul.u1"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gatemul=gatemul.u1",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gatemul",
+   "axes": "un=1",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gatemul.u2",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gatemul": "gatemul.u2"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gatemul=gatemul.u2",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gatemul",
+   "axes": "un=2",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gatemul.u4",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gatemul": "gatemul.u4"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gatemul=gatemul.u4",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gatemul",
+   "axes": "un=4",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gatemul.u8",
+   "op": "fixed",
+   "plan": {
+    "kernels.kvl.gatemul": "gatemul.u8"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gatemul=gatemul.u8",
+   "needs": {},
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "row.gatemul",
+   "axes": "un=8",
+   "default": false,
+   "shapes": "n%32==0",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": true
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.xg.rt",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.xg.rt"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.xg.rt",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.xg.rt",
+   "axes": "xg=rt,act=c,sc=p",
+   "default": false,
+   "shapes": "r=1",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.xg.rtp",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.xg.rtp"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.xg.rtp",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75",
+    "v79"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.xg.rtp",
+   "axes": "xg=rtp,act=c,sc=p",
+   "default": false,
+   "shapes": "r=1",
+   "wired": true,
+   "bitwise_default": {
+    "v75": null,
+    "v79": null
+   },
+   "note": ""
+  },
+  {
+   "id": "kvl.gemv.ms15",
+   "op": "gemv",
+   "plan": {
+    "kernels.kvl.gemv": "gemv.ms15"
+   },
+   "word": "GGML_HEXAGON_MDKVL=gemv=gemv.ms15",
+   "needs": {
+    "layout": "split",
+    "kernels.gemv": "md4"
+   },
+   "devices": [
+    "v75"
+   ],
+   "gate": "smoke",
+   "cost_key": "gemv.ms15",
+   "axes": "ms=15,act=v,sc=u",
+   "default": false,
+   "shapes": "r=1",
+   "wired": true,
+   "bitwise_default": {
+    "v75": true,
+    "v79": null
+   },
+   "note": ""
+  }
+ ]
+}

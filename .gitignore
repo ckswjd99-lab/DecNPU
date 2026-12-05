@@ -1,0 +1,4 @@
+build-android/
+sched/build/
+__pycache__/
+*.pyc

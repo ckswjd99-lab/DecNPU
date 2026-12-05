@@ -1,0 +1,173 @@
+{
+ "arch": "v75",
+ "rows": [
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 1024,
+   "cycles": 2051,
+   "us": 1.0577617328519855,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 1024,
+   "cycles": 1640,
+   "us": 0.8457968024755028,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 1024,
+   "cycles": 2003,
+   "us": 1.033006704486849,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 2048,
+   "cycles": 3598,
+   "us": 1.855595667870036,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 2048,
+   "cycles": 2771,
+   "us": 1.4290871583290357,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 2048,
+   "cycles": 3661,
+   "us": 1.888086642599278,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 2560,
+   "cycles": 4367,
+   "us": 2.25219185146983,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 2560,
+   "cycles": 3332,
+   "us": 1.7184115523465704,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 2560,
+   "cycles": 4447,
+   "us": 2.2934502320783907,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 3072,
+   "cycles": 5241,
+   "us": 2.70293965961836,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 3072,
+   "cycles": 3999,
+   "us": 2.0624033006704487,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 3072,
+   "cycles": 5337,
+   "us": 2.7524497163486332,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 4096,
+   "cycles": 6925,
+   "us": 3.5714285714285716,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 4096,
+   "cycles": 5263,
+   "us": 2.7142857142857144,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 4096,
+   "cycles": 7370,
+   "us": 3.8009283135636927,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 6144,
+   "cycles": 10261,
+   "us": 5.29190304280557,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 6144,
+   "cycles": 7767,
+   "us": 4.005673027333677,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 6144,
+   "cycles": 10930,
+   "us": 5.636926250644662,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4",
+   "K": 8192,
+   "cycles": 13060,
+   "us": 6.735430634347602,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_2t_s2",
+   "K": 8192,
+   "cycles": 10244,
+   "us": 5.283135636926251,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  },
+  {
+   "cost_key": "gemv.q4_0.md4_4t_s2",
+   "K": 8192,
+   "cycles": 15231,
+   "us": 7.855079938112429,
+   "source": "sim",
+   "note": "hexagon-sim single thread, per 32-row tile-row"
+  }
+ ]
+}

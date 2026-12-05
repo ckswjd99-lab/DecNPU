@@ -1,0 +1,62 @@
+[
+ {
+  "case": "v75_06b_256",
+  "pred_ms": 6.50292275709293,
+  "bound_ms": 5.698688,
+  "pct": 87.63271859233254,
+  "how": "production flow",
+  "evals": 420,
+  "loader_ok": true,
+  "keys": 26
+ },
+ {
+  "case": "v75_06b_1024",
+  "pred_ms": 8.315358781821846,
+  "bound_ms": 7.074944,
+  "pct": 85.08284712220104,
+  "how": "production flow",
+  "evals": 363,
+  "loader_ok": true,
+  "keys": 26
+ },
+ {
+  "case": "v75_17b_256",
+  "pred_ms": 16.02854217587735,
+  "bound_ms": 15.581696,
+  "pct": 97.21218454570469,
+  "how": "search started from v75_06b n_kv 256",
+  "evals": 662,
+  "loader_ok": true,
+  "keys": 27
+ },
+ {
+  "case": "v75_17b_1024",
+  "pred_ms": 17.534726612227008,
+  "bound_ms": 16.957952,
+  "pct": 96.71067234190681,
+  "how": "search started from v75_06b n_kv 1024",
+  "evals": 304,
+  "loader_ok": true,
+  "keys": 25
+ },
+ {
+  "case": "v75_l1b_256",
+  "pred_ms": 11.373555408889068,
+  "bound_ms": 10.99264,
+  "pct": 96.65086777885337,
+  "how": "search started from v75o_l1b_256",
+  "evals": 321,
+  "loader_ok": true,
+  "keys": 20
+ },
+ {
+  "case": "v75_l1b_1024",
+  "pred_ms": 12.351574926686235,
+  "bound_ms": 11.385856,
+  "pct": 92.1814106102393,
+  "how": "search started from v75o_l1b_256",
+  "evals": 386,
+  "loader_ok": true,
+  "keys": 21
+ }
+]

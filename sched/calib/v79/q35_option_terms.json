@@ -1,0 +1,23 @@
+{
+ "chip": "v79",
+ "terms": {
+  "maps_rate": 1.03,
+  "spec_hit": 1.0,
+  "arm_par_us": -10.0,
+  "logits_token_us": -21.0,
+  "bind_once_armed_us": -28.0,
+  "kv_tiled_tpot_us": {
+   "4B": -158,
+   "0.8B": -188
+  }
+ },
+ "source": {
+  "maps_rate": "the Nov-4 stream options together (all-buffer maps + 1-D slow chunks + the per-step translation pre-walk): decoder window old / new in obQ79 (2B 11361 / 12076 us, 4B 29387 / 30173 us) after removing the ~0.3 ms MDDECT overhead of the new side: x1.016-1.036 on the chain rate; 1.03 used. Needs build: the Qwen step engine does not run the pre-walk and today's MDF2 has no MAPALL / SRALL",
+  "spec_hit": "speculation hides the measured host time per token (158.5 us) when the armed step hits; 1.0 = upper bound (no Qwen armed-step hit rate measured). Needs build: the Qwen3.5 step engine has no armed step",
+  "fa6_scale": "not in the space: FA on 6 vs 5 threads was not measured alone (4B Nov-4 preset only, inside obQ79's combined difference)",
+  "arm_par_us": "armed-step serial time per token, PREDICTED from the code (step.arm_par / step.logits token / bind once for armed steps); applies to plans with step.varm only; replace by the measured value after the sd3 runs",
+  "logits_token_us": "MEASURED by (step.logits token, 0.8B: v75 -120 us, v79 -21 us; predicted -16); armed plans only",
+  "bind_once_armed_us": "armed-step serial time per token, PREDICTED from the code (step.arm_par / step.logits token / bind once for armed steps); applies to plans with step.varm only; replace by the measured value after the sd3 runs",
+  "kv_tiled_tpot_us": " sd3r79 (v79, bit-identical, full window): 4B FA per op 106 -> 85 us; 0.8B / 2B scaled by the same ratio 0.80 (ASSUMED until measured); one-round TPOT"
+ }
+}

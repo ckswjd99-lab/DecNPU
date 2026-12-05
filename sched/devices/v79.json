@@ -1,0 +1,2 @@
+{"device": "Galaxy S25+ (SM8750, Hexagon v79)", "arch": "v79", "hvx_contexts": 6, "hw_threads": 6, "vtcm_bytes": 8388608, "ieee_sf": true, "hmx": true, "clock_mhz": 2112, "dma_chains_max": 3,
+ "bound_GBps": 74.95, "gates": ["gemv.base", "gemv.md4", "thr.agent_hvx", "fixed.unfused", "fixed.fu2", "fixed.att5", "fa.g2", "fa.bo.x", "fa.bo2.x"], "excluded_options": [], "gate_pending": ["gemv.md4p"]}
